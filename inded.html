@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="神戶福井跨年手冊" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>2026–2027 神戶・福井 6日親子跨年旅遊手冊</title>
+
+  <link rel="manifest" id="pwa-manifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            card: '#FFFFFF',
+            ink: '#2A2E2C',
+            muted: '#646B67',
+            dino: '#2E6F40',
+            dinoLight: '#E8F3EC',
+            kobe: '#1E5F74',
+            kobeLight: '#E7F1F5',
+            warm: '#D97736',
+            warmLight: '#FDF0E6',
+            sand: '#EFECE6'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2A2E2C;
+      font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 92px;
+    }
+    .paper-texture {
+      background-image: radial-gradient(rgba(46, 111, 64, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .check-item:checked + label .check-box { background-color: #2E6F40; border-color: #2E6F40; }
+    .check-item:checked + label .check-text { text-decoration: line-through; color: #8E9691; }
+    .handbook-card {
+      background: #FFFFFF;
+      border: 1px solid #E7E1D6;
+      box-shadow: 0 3px 12px rgba(42, 46, 44, 0.045);
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-dinoLight selection:text-dino">
+
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-[#E5DFD5] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+    <div class="max-w-2xl mx-auto px-3 pt-2.5 pb-2">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-warmLight text-warm border border-warm/20">2大1小</span>
+            <span class="text-[11px] font-bold text-muted">12/27–01/01・無推車背凳</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold text-ink font-maru tracking-tight mt-0.5">
+            神戶・福井 跨年手冊
+          </h1>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="openQuickPhraseModal()" class="flex items-center gap-1 bg-warmLight text-warm border border-warm/30 px-2.5 py-1.5 rounded-xl text-xs font-bold shadow-2xs active:scale-95 transition">
+            <span>🗣️</span>
+            <span>日文大字卡</span>
+          </button>
+          <button onclick="openExpenseModal()" class="flex items-center gap-1 bg-dinoLight text-dino border border-dino/30 px-2.5 py-1.5 rounded-xl text-xs font-bold shadow-2xs active:scale-95 transition">
+            <span>💰</span>
+            <span>記帳</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="主分頁導覽" class="grid grid-cols-6 gap-0.5 bg-sand/75 p-1 rounded-2xl border border-[#E5DFD5]">
+        <button onclick="switchTab('itinerary')" id="nav-itinerary"
+          class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl bg-white text-dino font-bold shadow-2xs transition">
+          <span class="text-sm leading-none">📅</span>
+          <span class="text-[10px] tracking-tighter leading-tight">行程美食</span>
+        </button>
+        <button onclick="switchTab('diagrams')" id="nav-diagrams"
+          class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-muted font-medium transition">
+          <span class="text-sm leading-none">🗺️</span>
+          <span class="text-[10px] tracking-tighter leading-tight">圖解動線</span>
+        </button>
+        <button onclick="switchTab('shows')" id="nav-shows"
+          class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-muted font-medium transition">
+          <span class="text-sm leading-none">🕒</span>
+          <span class="text-[10px] tracking-tighter leading-tight">表演時刻</span>
+        </button>
+        <button onclick="switchTab('stay')" id="nav-stay"
+          class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-muted font-medium transition">
+          <span class="text-sm leading-none">🏨</span>
+          <span class="text-[10px] tracking-tighter leading-tight">住宿機能</span>
+        </button>
+        <button onclick="switchTab('tickets')" id="nav-tickets"
+          class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-muted font-medium transition">
+          <span class="text-sm leading-none">🎫</span>
+          <span class="text-[10px] tracking-tighter leading-tight">票券機場</span>
+        </button>
+        <button onclick="switchTab('pack')" id="nav-pack"
+          class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl text-muted font-medium transition">
+          <span class="text-sm leading-none">✅</span>
+          <span class="text-[10px] tracking-tighter leading-tight">打包送禮</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-content" class="max-w-2xl mx-auto px-4 pt-3.5"></main>
+
+  <div id="phrase-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-paper border-2 border-dino rounded-3xl w-full max-w-lg max-h-[86vh] overflow-y-auto p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#E5DFD5] pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span id="modal-icon" class="text-2xl">🗣️</span>
+          <h3 id="modal-title" class="text-lg font-bold text-ink font-maru">日文點餐與親子溝通大字卡</h3>
+        </div>
+        <button onclick="closePhraseModal()" class="w-9 h-9 rounded-full bg-sand text-ink font-bold flex items-center justify-center text-lg active:scale-90">✕</button>
+      </div>
+      <div id="modal-body" class="space-y-3"></div>
+      <button onclick="closePhraseModal()" class="mt-5 w-full py-3 rounded-2xl bg-dino text-white font-bold text-base shadow-sm active:scale-98">
+        關閉視窗
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg text-center max-w-[90vw]"></div>
+
+  <script>
+    (function setupPWA() {
+      const manifestData = {
+        name: "2026–2027 神戶・福井 6日親子跨年旅遊手冊",
+        short_name: "神戶福井跨年手冊",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#FAF7F2",
+        theme_color: "#2E6F40",
+        icons: [
+          { src: "https://placehold.co/192x192/2E6F40/FAF7F2?text=Kobe+Fukui", sizes: "192x192", type: "image/png" },
+          { src: "https://placehold.co/512x512/2E6F40/FAF7F2?text=Kobe+Fukui", sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+      document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+    })();
+
+    const JR_WEST_BOOKING_URL = "https://e5489.jr-odekake.net/e5489/ibsp/CBTopMenuSP?LANG=tc";
+    function buildMapsUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+    function buildJapanTravelUrl(query) {
+      return `https://japantravel.navitime.com/zh-tw/area/jp/spot/?word=${encodeURIComponent(query)}`;
+    }
+
+    function escapeJsStr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function openNavPickerModal(query, label) {
+      const modal = document.getElementById('phrase-modal');
+      const jtUrl = buildJapanTravelUrl(query);
+      const gmUrl = buildMapsUrl(query);
+      const isTaiwan = /台中|臺中|清泉崗/.test(query);
+
+      document.getElementById('modal-icon').textContent = '🧭';
+      document.getElementById('modal-title').textContent = '選擇導航工具';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-paper border border-[#E5DFD5] rounded-2xl p-3.5 text-center">
+          <div class="text-xs text-muted mb-1">前往地點</div>
+          <div class="text-base font-bold text-ink font-maru">${label || query}</div>
+          <div class="text-[11px] text-kobe mt-1 select-all">${query}</div>
+        </div>
+
+        <div class="space-y-2.5">
+          <a href="${jtUrl}" target="_blank" rel="noopener noreferrer"
+            onclick="handleExternalLink(event, '${escapeJsStr(jtUrl)}', 'Japan Travel 導航')"
+            class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-[#1D4E89] text-white font-bold shadow-sm active:scale-98 transition">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🚄</span>
+              <div class="text-left">
+                <div class="text-sm leading-tight">Japan Travel by NAVITIME</div>
+                <div class="text-[11px] opacity-85 font-normal">${isTaiwan ? '日本境內專用（台灣地點請選下方）' : '日本交通／轉乘／路線推薦首選'}</div>
+              </div>
+            </div>
+            <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">開啟 ↗</span>
+          </a>
+
+          <a href="${gmUrl}" target="_blank" rel="noopener noreferrer"
+            onclick="handleExternalLink(event, '${escapeJsStr(gmUrl)}', 'Google Maps 導航')"
+            class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-kobeLight text-kobe border-2 border-kobe/25 font-bold shadow-2xs active:scale-98 transition">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">📍</span>
+              <div class="text-left">
+                <div class="text-sm leading-tight">Google Maps</div>
+                <div class="text-[11px] opacity-80 font-normal">${isTaiwan ? '台灣地點推薦使用・看即時路況' : '街景實景・步行導航・店家評價'}</div>
+              </div>
+            </div>
+            <span class="text-xs bg-white px-2 py-0.5 rounded-full border border-kobe/20">開啟 ↗</span>
+          </a>
+
+          <button onclick="copyTextFallback('${escapeJsStr(query)}')"
+            class="w-full py-2.5 rounded-xl bg-sand text-ink font-bold text-xs border border-[#D8D1C5] active:scale-98 transition">
+            📋 複製地點關鍵字（自行貼上 App 搜尋）
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderNavBtn(query, label, btnClass, displayTitle) {
+      return `<button onclick="openNavPickerModal('${escapeJsStr(query)}', '${escapeJsStr(displayTitle || query)}')" class="${btnClass}">${label}</button>`;
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('✅ 已複製！可直接貼至 App 或瀏覽器');
+      } catch (e) {
+        showToast('請長按上方文字進行複製');
+      }
+    }
+    function handleExternalLink(event, url, label) {
+      const isSandboxedPreview = (window.self !== window.top);
+      if (isSandboxedPreview) {
+        event.preventDefault();
+        try {
+          const win = window.open(url, '_blank', 'noopener,noreferrer');
+          if (!win) openLinkFallbackModal(url, label);
+        } catch (err) {
+          openLinkFallbackModal(url, label);
+        }
+      }
+    }
+    function openLinkFallbackModal(url, label) {
+      const modal = document.getElementById('phrase-modal');
+      document.getElementById('modal-icon').textContent = '🔗';
+      document.getElementById('modal-title').textContent = label || '開啟外部網站連結';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-kobeLight border border-kobe/20 rounded-2xl p-4 space-y-3">
+          <p class="text-xs text-ink leading-relaxed">
+            目前您正處於「預覽視窗」模式，部分手機預覽框會限制直接跳轉外部 App。請點擊下方按鈕開啟，或複製網址貼到 Safari / Chrome 使用：
+          </p>
+          <a href="${url}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-kobe text-white font-bold text-sm text-center shadow-sm">
+            🚀 直接在新分頁開啟網頁
+          </a>
+          <div class="bg-white p-2.5 rounded-xl border border-[#E5DFD5] text-[11px] text-muted break-all select-all">${url}</div>
+          <button onclick="copyTextFallback('${escapeJsStr(url)}')" class="w-full py-2.5 rounded-xl bg-sand text-ink font-bold text-xs border border-[#D8D1C5]">
+            📋 一鍵複製此網址
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function renderExternalBtn(url, label, btnClass, modalLabel) {
+      const safeUrl = escapeJsStr(url);
+      const safeLabel = escapeJsStr(modalLabel || label);
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="handleExternalLink(event, '${safeUrl}', '${safeLabel}')" class="${btnClass}">${label}</a>`;
+    }
+
+    function openImageModal(src, title) {
+      const modal = document.getElementById('phrase-modal');
+      document.getElementById('modal-icon').textContent = '🖼️';
+      document.getElementById('modal-title').textContent = title || '圖片檢視';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-white rounded-2xl p-2 border border-[#E5DFD5]">
+          <img src="${src}" alt="${title}" class="w-full h-auto rounded-xl object-contain" />
+        </div>
+        <p class="text-xs text-muted text-center">💡 若圖片未顯示，請確認「${src}」已與本 HTML 檔放在同一個資料夾內。</p>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    const COMMON_PHRASES = [
+      { jp: "レンズは入れずに、フレームだけ購入したいです。（台湾でレンズを作ります）", zh: "我不想配鏡片，只想單買鏡框，要帶回台灣配鏡片。", tag: "👓 買眼鏡空框必備" },
+      { jp: "すごく素敵ですね！他の店舗のフレームとも見比べてから決めたいので、少し考えてもよろしいですか？ありがとうございます。", zh: "【禮貌先考慮看看】這副真的很棒！我想再去另一間店比較看看鏡框後再決定，請問可以先考慮一下嗎？謝謝您。", tag: "🤔 兩間比較・先想想看" },
+      { jp: "顔幅が広めなので、横幅にゆとりのある（レンズ幅54mm〜55mmくらいの）999.9「Mシリーズ」のウェリントン型を試着したいです。", zh: "【爸爸挑框｜999.9 大頭圍寬框】因為我臉型／頭圍比較寬，請給我看橫向寬度充裕（鏡片寬約 54mm～55mm）的 M 系列方形複合框。", tag: "👨 爸爸 999.9 寬框試戴" },
+      { jp: "女性用で、999.9の「Sシリーズ」のボストン型（細身のチタン丸メガネ）を試着したいです。", zh: "【媽媽挑框｜999.9】我想試戴女用的 S 系列細邊圓形純鈦框（波士頓框型）。", tag: "👩 媽媽 999.9 試戴" },
+      { jp: "乱視が強くてレンズが少し厚めなので、999.9の「Mシリーズ（M-110やM-114など）」の細身コンビネーションフレームも試着したいです。", zh: "【媽媽高散光備選｜999.9】因為我散光比較重、鏡片較厚，也想試戴 M 系列細框複合款（如 M-110、M-114）遮側邊厚度！", tag: "👩 媽媽高散光備選" },
+      { jp: "鯖江の職人手作りフレームで、男性用の横幅が広めなコンビネーション（ウェリントン型）と、女性用の細身チタンボストン型を見せてください。", zh: "【金子眼鏡挑框】請給我看福井鯖江手工鏡框：男用寬版複合方形框（威靈頓型），以及女用純鈦細邊圓框（波士頓型）。", tag: "👓 金子眼鏡試戴" },
+      { jp: "大根おろしは別添えでお願いします。", zh: "請幫我把蘿蔔泥另外放（不要直接淋在蕎麥麵上）。", tag: "福井蕎麥麵必備" },
+      { jp: "子供用の取り皿とスプーン、フォークをお願いします。", zh: "請給我兒童用的分裝小碗、湯匙和叉子。", tag: "餐廳用餐必備" },
+      { jp: "子供が食べるので、生卵は抜いていただけますか？", zh: "因為小朋友要吃，請問可以拿掉生蛋黃嗎？", tag: "月見丼／漢堡排" },
+      { jp: "お湯を少しいただけますか？（ミルク用です）", zh: "請問可以給我一點熱水嗎？（泡奶粉用）", tag: "幼兒泡奶" },
+      { jp: "ベビーカーはありません。抱っこ紐（ヒップシート）です。", zh: "我們沒有推車，是用雙肩背凳（背帶）抱小孩。", tag: "帶位說明" },
+      { jp: "アレルギーはありません。", zh: "我們（包含小孩）沒有食物過敏。", tag: "點餐確認" },
+      { jp: "ポテトは塩少なめでお願いします。", zh: "薯條的鹽巴請幫我少放一點（給小朋友吃的）。", tag: "薯條必備" }
+    ];
+
+    const ITINERARY_DATA = [
+      {
+        day: 1,
+        dateLabel: "Day 1｜12/27 (日)",
+        title: "台中飛神戶（JX306）➔ 三宮寄放行李 ➔ 大阪轉乘直奔福井恐龍之夜",
+        themeColor: "dino",
+        summary: "06:00 住家出發 ➔ 06:30 台中機場裡面的停車場 ➔ 09:00 星宇 JX306 起飛 ➔ 12:30 抵神戶 ➔ JR三宮寄放行李＋領票 ➔ 雷鳥29號（5車 18ABC）＋Tsurugi 30號（4車 20ABC）➔ 17:00 抵福井入住「手寄の宿」・晚餐麥當勞",
+        alerts: [
+          "✈️ 去程航班：星宇航空 JX306（09:00 臺中 RMQ 2航廈 ➔ 12:30 神戶 UKB 2航廈）",
+          "✅ 已完成訂票！去程預訂編號：47643（受理ID AEW6673L・¥19,050）｜回程預訂編號：45717（受理ID AEW8917L・¥20,050），皆為「大人2人＋兒童1人・含普通乘車票」一票到底！",
+          "💺 去程已選黃金座位：Thunder-Bird 29【5號車 18A・18B・18C】➔ 北陸新幹線 Tsurugi 30【4號車 20A・20B・20C】",
+          "💡 免額外買票提醒：三宮到大阪新快速不劃位，提早搭 14:22 或標準 14:37 完全不用另外買票！進站請「插紙本乘車券、勿刷 IC 卡」"
+        ],
+        timeline: [
+          { time: "06:00", title: "台中住家出發", desc: "帶著護照、日幣、常備藥、訂JR車票的實體信用卡與雙肩背凳準時出發！", mapQuery: "臺中國際機場" },
+          { time: "06:30", title: "抵達臺中國際機場・星宇 JX306（09:00 起飛）", desc: "直接停放於台中機場內部停車場（航廈地下／內部停車區）！06:30–07:00 報到、託運行李（第 1 天僅帶 1 個行李箱去福井，行動輕鬆）➔ 過安檢 ➔ <b>09:00 搭乘星宇航空 JX306 起飛（RMQ 2航廈 ➔ UKB 2航廈）</b>。", mapQuery: "臺中國際機場 停車場" },
+          { time: "12:30", title: "抵達神戶機場（第二航廈）➔ Port Liner 至三宮寄物＆領票", desc: "12:30–13:30 檢疫、入境審查（出示 Visit Japan Web QR Code）、領行李，搭免費接駁巴士或步行至第一航廈 2F 轉乘 Port Liner 至三宮站（約 18 分）。\n【🧳 JR 三宮站寄放行李】推薦放「JR 三宮站東口外側／派出所旁大型置物櫃」（備選：Mint Kobe 2F–B1 或三宮地下街 Santica），可連續寄放至隔天 12/28 晚上回來取。\n【🎫 一次領齊去回程車票】先在驗票口「外」的綠色售票機，插入原刷卡實體信用卡，輸入去程預訂編號「47643」與回程預訂編號「45717」（認證碼：3716｜受理 ID：AEW6673L / AEW8917L），一次領齊全部車票！", mapQuery: "JR三ノ宮駅", actionBtn: `<button onclick="switchTab('tickets')" class="px-2.5 py-1 rounded-xl bg-kobe text-white text-xs font-bold active:scale-95">📲 開啟 VJW QR Code</button>` },
+          { time: "14:22", title: "JR三宮站 ➔ 大阪站（可提早搭 14:22 或標準 14:37，免額外買票！）", desc: "• <b>提早搭車方案（推薦）</b>：14:22 三宮發 ➔ 14:43 抵大阪（有 <b>26 分鐘</b> 慢慢走、換月台、在 11 號月台買駅弁便當！）。\n• <b>標準時刻方案</b>：14:37 三宮發 ➔ 14:58 抵大阪（轉乘 <b>11 分鐘</b>）。\n• 進站請<b>直接插紙本乘車券（勿刷 IC 卡避免鎖卡）</b>，到大阪站<b>不用出站</b>，直接前往「11 號月台」搭雷鳥 29 號（認準 OSAKA 大阪站）。", mapQuery: "JR三ノ宮駅" },
+          { time: "15:09", title: "JR大阪站 ➔ 敦賀站（特急雷鳥 29 號｜5號車 18A・18B・18C）", desc: "大阪 11 號月台起站發車（月台上有「旅弁当 大阪」可順手買便當帶上車享用！15:37 停靠京都 0 號月台），<b>5號車 18號A座・18號B座・18號C座</b>，16:31 抵達敦賀站 1F。", mapQuery: "大阪駅" },
+          {
+            time: "16:31",
+            title: "敦賀站新幹線轉乘（1樓 ➔ 3樓，等待 8 分鐘）",
+            desc: "1️⃣ 抵達 1F 在來線月台（提前移行李至車門邊）。\n2️⃣ 搭電梯／手扶梯上 2F 新幹線轉乘大廳。\n3️⃣ 將「乘車券＋雷鳥券＋新幹線券」全部疊一起同時投入閘門並取回。\n4️⃣ 上 3F 北陸新幹線月台搭車。",
+            mapQuery: "敦賀駅",
+            actionBtn: `<button onclick="openImageModal('123.JPG', 'JR 敦賀站轉乘指南（1F ⇄ 3F）')" class="px-2.5 py-1 rounded-xl bg-warm text-white text-xs font-bold active:scale-95">🗺️ 看轉乘圖</button>`
+          },
+          { time: "16:39", title: "JR敦賀站 ➔ 福井站（北陸新幹線 Tsurugi 30 號｜4號車 20A・20B・20C）", desc: "搭乘北陸新幹線 Tsurugi 30 號 <b>4號車 20號A座・20號B座・20號C座</b>，17:00 準時抵達福井站！", mapQuery: "福井駅" },
+          { time: "17:00", title: "入住「貸切民泊 手寄の宿」・恐龍散步・晚餐吃麥當勞", desc: "JR 福井站東口步行約 5–7 分鐘即達（地址：<b>福井市手寄1丁目17-18</b>｜16:00 起入住・有超可愛<b>恐龍主題房</b>！）。傍晚 17:00 天黑後車站恐龍全面打燈，晚餐確定吃福井站周邊「<b>麥當勞（McDonald's）</b>」！", mapQuery: "福井県福井市手寄1丁目17-18" }
+        ],
+        extras: [
+          {
+            badge: "🍱 JR 大阪站 11 號月台／站內雷鳥號轉乘便當（駅弁）推薦",
+            items: [
+              "購買地點：上到 JR 大阪站「11 號月台」就有「旅弁当 大阪」便當專賣亭，直接買完就能上雷鳥 29 號！",
+              "親子首選①「八角弁当」（約 ¥1,250）：玉子燒、煮芋頭、高野豆腐、烤魚與炊飯，清淡軟嫩寶寶超好咬。",
+              "親子首選②「淡路屋 ひっぱりだこ飯（章魚壺飯）」（約 ¥1,300）：陶製章魚壺造型，吃完可帶回家紀念。",
+              "⚠️ 安全提醒：帶 2 歲小孩請避開「拉繩加熱式便當」，防止高溫蒸氣燙傷。"
+            ]
+          },
+          {
+            badge: "🦖 福井車站夜間恐龍散步指南",
+            items: [
+              "西口站前「恐龍廣場」：三隻等比例會動會咆哮機械恐龍（暴龍、福井龍、福井巨龍），公車亭旁有君王暴龍與似鱷龍。",
+              "車站外牆巨型 3D 壁畫：長 45m、高 10m 描繪 10 種福井出土恐龍，夜間打燈極具立體感。",
+              "站內大廳有「恐龍博士」化石長椅；東口廣場有「三角龍親子雕塑」；越前鐵道牆面有翼龍與蛇頸龍燈光壁畫。"
+            ]
+          }
+        ]
+      },
+      {
+        day: 2,
+        dateLabel: "Day 2｜12/28 (一)",
+        title: "福井恐龍博物館 XR 巴士（午餐 Saurus Kitchen）➔ 大阪轉乘回神戶三宮",
+        themeColor: "dino",
+        summary: "09:40 XR巴士往恐龍博物館 ➔ 午餐 Saurus Kitchen ➔ 15:05 返回福井 ➔ 16:41 Tsurugi 33號（6車 1ABC）＋雷鳥34號（5車 2ABC）直達大阪轉新快速 ➔ 19:07 抵三宮吃鯛白湯拉麵",
+        alerts: [
+          "✅ 回程預訂編號：45717（認證碼 3716｜受理 ID：AEW8917L・¥20,050｜大人2人＋兒童1人・含普通乘車票），完整憑證請見「🎫 票券機場」分頁！",
+          "💺 回程黃金座位：Tsurugi 33【6號車 1A・1B・1C】➔ Thunder-Bird 34【5號車 2A・2B・2C】",
+          "🦖 今日午餐改為恐龍博物館前 Geo Terminal 內的「Saurus Kitchen（ザウルスキッチン）」！",
+          "💡 免額外買票提醒：大阪 ➔ 三宮新快速若沒趕上 18:45，直接搭下一班 19:00（19:21 到三宮）免補票！"
+        ],
+        timeline: [
+          { time: "09:40", title: "福井站東口 3 號月台 ➔ 福井縣立恐龍博物館", desc: "從「手寄の宿」步行 5–7 分至東口！搭乘已預訂的「XR巴士 WOW RIDE」前往恐龍博物館（含優惠門票），體驗沉浸式恐龍車窗動畫！", mapQuery: "福井駅 東口" },
+          { time: "10:30", title: "暢遊福井縣立恐龍博物館", desc: "世界三大恐龍博物館之一，巨型恐龍全身骨架與會動的暴龍機器人讓 2 歲寶寶大開眼界。", mapQuery: "福井県立恐竜博物館" },
+          { time: "12:00", title: "午餐：Saurus Kitchen（ザウルスキッチン）", desc: "位於恐龍博物館正對面 Geo Terminal 內，採食券機自助點餐（支援信用卡/IC卡）。必點：恐龍火山咖哩（¥1,600）、侏羅紀豪華雙拼餐（¥2,500）、恐龍蛋包飯／海龍烏龍麵（不辣，容瑄最愛！）。", mapQuery: "ザウルスキッチン 福井県立恐竜博物館" },
+          { time: "15:05", title: "恐龍博物館 ➔ 返回福井站", desc: "搭乘回程巴士返回福井車站（冬季路況預估 16:10 抵站），取行李準備南下神戶。", mapQuery: "福井駅" },
+          {
+            time: "16:41",
+            title: "福井站 ➔ 敦賀站（北陸新幹線 Tsurugi 33 號｜6號車 1A・1B・1C）",
+            desc: "插入紙本車票進站（⚠️ 勿刷 IC 卡），<b>6號車 1A・1B・1C</b>，17:02 抵達敦賀站 3F，下 2F 疊投轉乘閘門，再下 1F 在來線月台（12 分鐘充裕）。",
+            mapQuery: "敦賀駅",
+            actionBtn: `<button onclick="openImageModal('123.JPG', 'JR 敦賀站轉乘指南（1F ⇄ 3F）')" class="px-2.5 py-1 rounded-xl bg-warm text-white text-xs font-bold active:scale-95">🗺️ 看轉乘圖</button>`
+          },
+          { time: "17:14", title: "敦賀站 ➔ 大阪站（JR雷鳥 34 號｜5號車 2A・2B・2C・直達終點）", desc: "<b>5號車 2A・2B・2C</b>，18:09 停靠京都，<b>18:39 抵達終點站大阪（11 號月台）</b>！", mapQuery: "大阪駅" },
+          { time: "18:45", title: "大阪站 ➔ 三宮站（A東海道線新快速・18:45 或延後搭 19:00）", desc: "標準 18:45 發 ➔ 19:07 到三宮；若帶小孩慢慢走，直接搭下一班 19:00 發 ➔ 19:21 到三宮（免補票！）。", mapQuery: "JR三ノ宮駅" },
+          { time: "19:15", title: "晚餐：鯛白湯拉麵 ○de▽（三宮店）", desc: "從三宮站步行 3 分鐘即達（營業 11:00–22:00）。推薦點 1 份「○de▽御膳」＋ 1 碗「鯛清湯拉麵」與寶寶共食。", mapQuery: "鯛白湯らーめん ○de▽ 三宮店" },
+          { time: "20:15", title: "入住神戶三宮住宿（連住 4 晚）", desc: "步行 8 分鐘至住宿（3-chōme-1-8 Onoedōri, Chuo Ward, Kobe）。", mapQuery: "3-chōme-1-8 Onoedōri, Chuo Ward, Kobe" }
+        ]
+      },
+      {
+        day: 3,
+        dateLabel: "Day 3｜12/29 (二)",
+        title: "神戶動物王國（玩到 15:30 盡興版）➔ 神戶阪急買汽座＆999.9＋金子眼鏡 ➔ Grill Ippei",
+        themeColor: "dino",
+        summary: "08:15 西村咖啡早餐 ➔ 10:00 神戶動物王國（玩到 15:30）➔ 15:50 神戶阪急買汽座＆7F 999.9（坐計程車回飯店）➔ 17:10 HAHAHA CREPE 可麗餅（順逛金子眼鏡元町店 / Mint 神戶 4F）➔ 18:00 Grill Ippei",
+        alerts: [
+          "⚠️ 動物王國優惠套票（¥2,200）：Port Liner 三宮站服務台購買（僅收現金，含來回車資）",
+          "🚗 15:50 神戶阪急買完兒童汽座＋7F 999.9 鏡框直接叫計程車回三宮住宿（2–5 分鐘，不用扛紙箱搭車！）",
+          "👓 金子眼鏡已移至今天一次看齊比較：可選「Mint 神戶 4F（離住宿 3–5 分）」或「神戶元町路面旗艦店（離 HAHAHA CREPE 步行 3 分）」",
+          "🍴 Grill Ippei 週三公休，務必安排在今天 12/29（週二）享用！"
+        ],
+        timeline: [
+          { time: "08:15", title: "早餐：神戶西村咖啡（三宮店）", desc: "復古喫茶店，點「早餐水果盅套餐」或「早餐沙拉套餐」（08:00–23:00）。", mapQuery: "神戸にしむら珈琲店 三宮店" },
+          { time: "09:20", title: "Port Liner 三宮站買動物王國套票", desc: "至 Port Liner 三宮站（2F 驗票口旁）以現金購買「神戶動物王國＋Port Liner 來回套票」（¥2,200），搭車約 14 分至「計算科學中心站」。", mapQuery: "ポートライナー 三宮駅" },
+          { time: "10:00", title: "神戶動物王國（10:00–15:30 延長版・玩到盡興！）", desc: "10:00 入園先搶 11:00 餵企鵝整理券 ➔ 10:15 室內熱帶雨林／非洲濕地 ➔ 11:00 餵企鵝 ➔ 11:30 鳥飛行秀 ➔ 12:15 貓頭鷹合照 ➔ 12:45 午餐 ➔ 13:30 狗狗秀 ➔ 14:00 貓狗/兔兔互動區 ➔ 14:30–15:30 自由加碼（可看下午場貓頭鷹或 15:00 鳥飛行秀）。", mapQuery: "神戸どうぶつ王国" },
+          { time: "15:30", title: "離園搭乘 Port Liner 返回三宮站", desc: "15:30 從計算科學中心站搭車，約 15:44 回到三宮站，步行直通神戶阪急。", mapQuery: "神戸阪急" },
+          { time: "15:50", title: "神戶阪急百貨 買兒童汽車安全座椅＆7F 999.9 鏡框（坐計程車回飯店）", desc: "先買兒童汽車安全座椅（記得請店員提供原廠外紙箱＋辦理退稅），接著上 <b>本館 7F「999.9（Four Nines）直營專櫃」</b>幫爸爸媽媽挑鏡框（一併退稅，日文試戴請求可點右上角「日文大字卡」）！買完直接到一樓搭計程車回住宿（車程僅 2–5 分鐘），輕鬆卸貨！", mapQuery: "神戸阪急" },
+          { time: "17:10", title: "點心：HAHAHA CREPE 可麗餅（順逛金子眼鏡店）", desc: "卸貨後輕鬆散步去吃現烤日式可麗餅（卡士達／香蕉巧克力／草莓鮮奶油），餅皮溫熱軟嫩超美味！\n【👓 順逛金子眼鏡比較】① <b>金子眼鏡店 神戶元町店</b>（距可麗餅步行約 3 分鐘，路面旗艦店款式最齊全）或 ② <b>Mint 神戶 4F</b>（距住宿步行 3–5 分鐘，可與 999.9 一次比較完！）。", mapQuery: "HAHAHA CREPE 神戸" },
+          { time: "18:00", title: "晚餐：Grill Ippei（グリル一平 三宮店）", desc: "神戶老字號洋食名店！必點「招牌薄皮蛋包飯」與「炸菲力牛排」，寶寶也能開心大口吃。", mapQuery: "グリル一平 三宮店" }
+        ],
+        extras: [
+          {
+            badge: "👓 神戶阪急 7F — 999.9（Four Nines）挑框速查",
+            items: [
+              "👨 爸爸首選（大頭圍超合適！）：M 系列（複合框 M-80 / M-90 / M-150），約 ¥42,900–¥52,800（退稅後約 NT$8,300–$10,300）。專為亞洲寬頭圍設計，逆 R 鉸鏈彈性緩衝不夾太陽穴，請店員拿鏡片寬「54mm–55mm」的寬版 M 系列方框試戴（或直接拿爸爸舊眼鏡給店員量寬度）。",
+              "👩 媽媽首選：S 系列（純鈦圓框 S-690T / S-935T / S-860T），約 ¥38,500–¥49,500（退稅後約 NT$7,500–$9,600）。請店員拿「S シリーズのボストン型」（細邊圓框）。",
+              "✨ 媽媽高散光加分備選：M 系列細框複合款（如 M-110 / M-114）— 金屬圈外包覆薄板料，更能遮住重鏡片側邊厚度！現場請店員調好鼻墊與鏡架水平，回台建議配 1.67 或 1.74 非球面鏡片。",
+              "💡 結帳請出示護照辦退稅，試戴、單買空框與「先考慮看看」日文請點右上角「🗣️ 日文大字卡」。"
+            ]
+          },
+          {
+            badge: "👓 金子眼鏡店（KANEKO OPTICAL）— Mint 神戶 4F / 元町店挑框速查",
+            items: [
+              "📍 正確門市（umie 已撤櫃）：① Mint 神戶 4F（離三宮住宿走路 3–5 分鐘，B1 就是 KOHYO 超市）｜② 神戶元町路面旗艦店（離 HAHAHA CREPE 可麗餅走路 3 分鐘，款式最齊全）。",
+              "👨 爸爸首選：福井鯖江手工「寬版複合框／威靈頓方框」（如 KV 系列板料＋鈦金屬款，選鏡片寬 53–55mm 較舒適），溫潤有質感且比全膠框輕。",
+              "👩 媽媽首選：福井鯖江手工「純鈦細邊圓框／皇冠框」（如 KV 系列細金屬款），玫瑰金或香檳金最顯白溫柔。",
+              "💡 價格帶約 ¥35,000–¥52,000（可退稅），單買空框與「先考慮看看」日文請點右上角「🗣️ 日文大字卡」。"
+            ]
+          },
+          {
+            badge: "🐧 神戶動物王國「玩到盡興」延長時間動線（10:00–15:30）",
+            items: [
+              "10:00 入園：直衝戶外「企鵝海岸」領取 11:00 餵企鵝吃魚整理券（每場限 25 組・¥200）。",
+              "10:15 室內熱帶雨林／非洲濕地：順路餵水豚、陸龜、水鳥（各 ¥100），避開午後人潮。",
+              "11:00 企鵝海岸：參加餵企鵝吃魚體驗。",
+              "11:30 風的體育場：觀賞超震撼「鳥飛行秀」。",
+              "12:15 睡蓮池：排隊「跟貓頭鷹合照」（¥300，12:15–12:45）。",
+              "12:45 午餐：花間廚房（漢堡排炸蝦拼盤／醬油拉麵）或羊駝咖啡廳。",
+              "13:30 風的體育場：觀賞「狗狗秀」。",
+              "14:00 互動北區：貓狗（免費）／兔兔互動區（¥100）（提前 20 分領券）。",
+              "14:30–15:30 自由加碼：可再參加下午場貓頭鷹合照（14:30）或看 15:00 鳥飛行秀，15:30 離園搭 Port Liner 回三宮買汽座！"
+            ]
+          }
+        ]
+      },
+      {
+        day: 4,
+        dateLabel: "Day 4｜12/30 (三)",
+        title: "神戶須磨海洋世界（虎鯨＆海豚秀）➔ 神戶牛排 Ishida",
+        themeColor: "kobe",
+        summary: "DORSIA 早餐 ➔ 09:32 JR往須磨海濱公園 ➔ 11:15 殺人鯨秀 ➔ 17:17 回三宮吃神戶牛排 Ishida",
+        alerts: [
+          "⚠️ 虎鯨館與其他兩館地面不相連，要去 Aqua Live 須走海豚館 3F 連通道（見「圖解動線 E」）",
+          "⚠️ 必玩：BLUE FLAG（虎鯨館入口前）虎鯨抽獎、購買「STAMP & STUDY BOOK」",
+          "⚠️ 晚餐已預訂神戶牛排 Ishida.生田新道店，回程務必留 10–15 分鐘緩衝"
+        ],
+        timeline: [
+          { time: "08:10", title: "早餐：DORSIA（三宮）", desc: "住宿步行 5 分鐘（08:00–21:00）。推薦「厚燒玉子燒三明治」＋「厚燒鬆餅」＋「自家製硬布丁」。", mapQuery: "DORSIA 神戸三宮" },
+          { time: "09:32", title: "JR三宮站 ➔ 須磨海濱公園站", desc: "09:45 抵達須磨海濱公園站，從南方面出站。", mapQuery: "須磨海浜公園駅" },
+          { time: "10:00", title: "神戶須磨海洋世界（10:00–18:00）", desc: "10:30 海豚秀、11:15 虎鯨秀！午餐海豚館「Wharf」，點心虎鯨館「PORT DINER」。", mapQuery: "神戸須磨シーワールド" },
+          { time: "17:04", title: "須磨海濱公園站 ➔ 返回 JR 三宮站", desc: "17:17 抵達三宮站，從 West1 出站。", mapQuery: "JR三ノ宮駅" },
+          { time: "17:30", title: "晚餐：神戶牛排 Ishida. 生田新道店", desc: "三宮站 West1 出口步行 5 分鐘！享用頂級神戶牛鐵板燒（已預訂）。", mapQuery: "神戸牛ステーキ Ishida. 生田新道店" }
+        ],
+        extras: [
+          {
+            badge: "🐬 須磨海洋世界表演＆餵食重點（完整時刻見「表演時刻」分頁）",
+            items: [
+              "10:30｜海豚秀首場 ➔ 11:15｜殺人鯨／虎鯨秀首選場（必看！）。",
+              "13:45｜企鵝戶外散步 ➔ 15:00 企鵝＆大洋槽餵食 ➔ 15:30 海獅 ➔ 15:45 海豹餵食。"
+            ]
+          }
+        ]
+      },
+      {
+        day: 5,
+        dateLabel: "Day 5｜12/31 (四)",
+        title: "客美多早餐・童裝輕便逛 ➔ 協奏曲號遊輪 ➔ 下船逛北館大牌與藥妝超市",
+        themeColor: "warm",
+        summary: "【上半場】10:00 客美多咖啡早餐 ➔ Harbor CENTER＆南館童裝＆MOSAIC玩具 ➔ 14:45 協奏曲號遊輪 ➔ 【下半場】16:15 下船逛北館大牌＆電器書店＆藥妝超市",
+        alerts: [
+          "⚠️ 14:00 準時到 MOSAIC 1F Ticket Office 換正式船票"
+        ],
+        timeline: [
+          { time: "09:47", title: "JR三宮站 ➔ 神戶站", desc: "09:51 抵達 JR 神戶站，步行第一個遇到的商場就是 Harbor CENTER。", mapQuery: "ハーバーセンター 神戸" },
+          { time: "10:00", title: "【上半場】早餐：コメダ珈琲店（客美多咖啡・Harbor CENTER 1F）", desc: "點飲料送厚片吐司＋水煮蛋，暖胃吃飽超舒適（1F 旁有 24H 全家可補水）。", mapQuery: "コメダ珈琲店 神戸ハーバーランド店" },
+          { time: "10:45", title: "【上半場】Harbor CENTER ➔ 南館 4F 童裝 ➔ MOSAIC 2F 玩具", desc: "趁搭船前逛童裝與小物：Harbor CENTER（西松屋、Birthday、思夢樂、Chambre）➔ umie 南館 4F（Dream Capsule、petit main、après les cours、Genki-Kids 量腳試鞋、BeBe）➔ MOSAIC 2F（KIDDY LAND、森林家族、橡子共和國）。", mapQuery: "神戸ハーバーランドumie" },
+          { time: "14:00", title: "馬賽克廣場 1F Ticket Office 換取正式船票", desc: "神戶市中央區東川崎町 1-6-1（MOSAIC 旁碼頭）。", mapQuery: "神戸コンチェルト 乗り場" },
+          { time: "14:45", title: "協奏曲號（THE KOBE CONCERTO）跨年午茶遊船", desc: "14:45–16:15 航行，遠眺明石海峽大橋與淡路島，輕鬆欣賞海景。", mapQuery: "神戸コンチェルト" },
+          { time: "16:20", title: "【下半場】umie 北館大品牌・電器書店・B1F 藥妝超市補貨", desc: "下船後悠閒逛北館：5F 大垣書店 [2] / 6F Sofmap×KOJIMA [2] ➔ 3F UNIQLO [2]、2F 3COINS+plus [4]/LEAF [6]、1F MUJI [5]/ZARA [7] ➔ 南館 B1F Seria [18]、Cocokara fine [21] ➔ 北館 B1F AEON STYLE [1]。", mapQuery: "神戸ハーバーランドumie ノースモール" },
+          { time: "18:15", title: "北館 1F「FamilyMart [11]」出口叫車或搭 JR 回三宮住宿", desc: "戰利品多可直接於瓦斯燈通開 GO App 叫車，10 分鐘回三宮住宿卸貨休息！", mapQuery: "ファミリーマート 神戸ハーバーランドumie店" },
+          { time: "19:30", title: "生田神社跨年屋台巡禮（黃金空窗期！）", desc: "19:30–21:00 悠閒逛屋台；21:00 回飯店吹暖氣看紅白！", mapQuery: "生田神社" }
+        ],
+        extras: [
+          {
+            badge: "🛍️ Harbor CENTER ＋ umie 上下半場「不走回頭路」輕鬆逛街路線",
+            actionBtn: `<button onclick="openImageModal('789.JPG', '神戶 Harborland & umie 購物順逛路線指南（12/31 Day 5）')" class="px-3 py-1 rounded-xl bg-warm text-white text-xs font-bold active:scale-95">🗺️ 看順逛路線圖</button>`,
+            items: [
+              "☀️ 上半場① Harbor CENTER（10:00 客美多早餐＋母嬰童裝）：1F コメダ珈琲店、西松屋、ファミリーマート｜2F バースデイ (Birthday)、しまむら (思夢樂)、シャンブル (Chambre)｜3F ニトリ (NITORI)｜B1F 業務スーパー、サイゼリヤ (薩莉亞)。",
+              "☀️ 上半場② umie 南館 4F（童裝童鞋＋扭蛋）：Dream Capsule [16]、petit main [22]、après les cours [23]、Genki-Kids [24]、BeBe [25]。",
+              "☀️ 上半場③ MOSAIC 馬賽克廣場 2F（邊逛邊等換票）：KIDDY LAND [5]、Sylvanian Families 森林家族 [15]、Donguri Republic 橡子共和國 [22]（＋Frantz 布丁、1F 麵包超人）。",
+              "🌆 下半場④ umie 北館 5F–6F（書店＋電器）：5F 大垣書店 [2]｜6F Sofmap × KOJIMA [2]（可順便逛 4F 玩具區 [12]）。",
+              "🌆 下半場⑤ umie 北館 3F–1F & B1F（大牌＋百圓藥妝超市）：3F UNIQLO [2]｜2F 3COINS+plus [4]、LEAF [6]｜1F MUJI [5]、ZARA [7]｜B1F Seria [18]、Cocokara fine [21]、AEON STYLE [1]。",
+              "🚕 終點：umie 北館 1F FamilyMart [11] 瓦斯燈通出口，提太多戰利品可開 GO App 叫車直達三宮住宿！"
+            ]
+          }
+        ]
+      },
+      {
+        day: 6,
+        dateLabel: "Day 6｜1/1 (五)",
+        title: "元旦生田神社初詣求水籤 ➔ 11:00 前往神戶機場（星宇 JX307 返台）",
+        themeColor: "warm",
+        summary: "06:30 生田神社初詣 ➔ 08:30 早晨咖啡或地下街補貨 ➔ 11:00 搭車赴神戶機場 ➔ 13:30 星宇 JX307 起飛 ➔ 16:00 返抵台中機場裡面停車場取車回家",
+        alerts: [
+          "✈️ 回程航班：星宇航空 JX307（13:30 神戶 UKB 2航廈 ➔ 16:00 臺中 RMQ 2航廈）",
+          "⚠️ 提前備妥 5 日圓硬幣（投賽錢結緣）及 100 / 500 日圓硬幣",
+          "⚠️ 退稅商品切記不要放入託運行李！到神戶機場第 2 航廈 1 樓先掃自助退稅機台再去託運（詳細規則見「🎫 票券機場」）",
+          "🚗 返抵臺中國際機場後，直接於「台中機場裡面的停車場」取車回家！"
+        ],
+        timeline: [
+          { time: "06:30", title: "元旦初詣：生田神社新年參拜（06:30–08:30）", desc: "二禮二拍手一禮、求水籤、買生田結御守／破魔矢、喝溫熱甘酒！", mapQuery: "生田神社" },
+          { time: "08:30", title: "返台前悠閒空檔（08:30–11:00）", desc: "享用早晨咖啡、逛三宮地下街補貨。", mapQuery: "さんちか 三宮地下街" },
+          { time: "11:00", title: "前往神戶機場（第 2 航廈）➔ 星宇 JX307（13:30 起飛）", desc: "神戶機場先掃自助退稅機 ➔ 報到託運（含汽座紙箱）➔ 逛 1 航廈 3F 美食廣場與 4F 田中達也微型博物館 ➔ <b>13:30 搭乘星宇航空 JX307 返台，16:00 返抵臺中</b>，直接至「台中機場裡面的停車場」取車回家！", mapQuery: "神戸空港 第2ターミナル" }
+        ],
+        extras: [
+          {
+            badge: "⛩️ 1/1 生田神社初詣必做 4 件事",
+            items: [
+              "1️⃣ 二禮、二拍手、一禮（投 5 日圓結緣）。",
+              "2️⃣ 抽爆紅「水籤（水みくじ）」。",
+              "3️⃣ 入手「生田結」御守或「破魔矢」。",
+              "4️⃣ 喝不含酒精溫熱「甘酒」＋屋台早餐。"
+            ]
+          }
+        ]
+      }
+    ];
+
+    const RESTAURANTS_DATA = [
+      { id: 1, name: "麥當勞（福井站周邊）", dayTag: "Day1", area: "福井站前", hours: "Day 1 晚餐主選", tabelog: "https://www.mcdonalds.co.jp/", mapQuery: "マクドナルド 福井", top3: [{ rank: "1", jp: "てりやきマックバーガー", zh: "照燒豬肉堡", price: "約 400 日圓" }, { rank: "2", jp: "ハッピーセット（チキンマックナゲット）", zh: "快樂兒童餐（雞塊＋薯條）", price: "約 520 日圓" }, { rank: "3", jp: "マックフライポテト", zh: "現炸薯條（可要求去鹽）", price: "約 330 日圓" }], familyTip: "Day 1 搭了一整天飛機與新幹線，晚餐直接吃麥當勞最省力！容瑄吃雞塊＋去鹽薯條（塩抜き）超開心。" },
+      { id: 4, name: "旅弁当 大阪（11號月台）", dayTag: "Day1", area: "JR大阪站", hours: "上雷鳥29號前順路買", tabelog: "https://s.tabelog.com/tw/osaka/A2701/A270101/27060190/", mapQuery: "旅弁当 大阪駅", top3: [{ rank: "1", jp: "八角弁当", zh: "關西經典八角便當", price: "約 1,250 日圓" }, { rank: "2", jp: "ひっぱりだこ飯", zh: "淡路屋章魚壺飯", price: "約 1,300 日圓" }, { rank: "3", jp: "柿の葉すし", zh: "柿葉壽司", price: "約 1,200 日圓" }], familyTip: "避免購買拉繩加熱式便當以免燙傷。" },
+      { id: 5, name: "Saurus Kitchen（ザウルスキッチン）", dayTag: "Day2", area: "恐龍博物館前 Geo Terminal", hours: "Day 2 午餐主選・食券機自助", tabelog: "https://www.dinosaur.pref.fukui.jp/", mapQuery: "ザウルスキッチン 福井県立恐竜博物館", top3: [{ rank: "1", jp: "ザウルスカレー ドリンクセット", zh: "恐龍火山咖哩（含飲料吧・附整隻烤雞腿）", price: "¥1,600" }, { rank: "2", jp: "ジュラシックプレート ドリンクセット", zh: "侏羅紀豪華雙拼餐（漢堡排＋烤雞腿・含飲料吧）", price: "¥2,500" }, { rank: "3", jp: "恐竜オムプレート / 海竜うどん", zh: "恐龍蛋包飯 / 海龍烏龍麵（不辣・含飲料吧）", price: "¥1,200 / ¥1,100" }], familyTip: "火山咖哩微辛，烤雞腿拆碎配飯超香；容瑄首選完全不辣的「恐龍蛋包飯」或「海龍烏龍麵」！" },
+      { id: 6, name: "鯛白湯拉麵 ○de▽（三宮店）", dayTag: "Day2", area: "神戶三宮", hours: "11:00–22:00", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280101/28069893/", mapQuery: "鯛白湯らーめん ○de▽ 三宮店", top3: [{ rank: "1", jp: "鯛白湯「とろり」", zh: "濃郁鯛白湯拉麵", price: "約 980 日圓" }, { rank: "2", jp: "○de▽御膳", zh: "豪華御膳（拉麵＋鯛魚片＋炊飯）", price: "約 1,480 日圓" }, { rank: "3", jp: "鯛清湯「さらり」", zh: "清爽鯛清湯拉麵", price: "約 950 日圓" }], familyTip: "清湯拉麵與鯛魚炊飯最適合分給 2 歲寶寶。" },
+      { id: 7, name: "西村咖啡 三宮店", dayTag: "Day3", area: "神戶三宮", hours: "08:00–23:00", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280101/28000172/", mapQuery: "神戸にしむら珈琲店 三宮店", top3: [{ rank: "1", jp: "フルーツセット", zh: "早餐水果盅套餐", price: "約 1,150 日圓" }, { rank: "2", jp: "サラダセット", zh: "早餐沙拉套餐", price: "約 950 日圓" }, { rank: "3", jp: "ミックスサンド", zh: "總匯三明治", price: "約 1,200 日圓" }], familyTip: "烤吐司、水煮蛋與水果盅很適合寶寶。" },
+      { id: 8, name: "花間廚房 / 羊駝咖啡廳", dayTag: "Day3", area: "神戶動物王國", hours: "園區營業時間內", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280104/28067752/", mapQuery: "神戸どうぶつ王国", top3: [{ rank: "1", jp: "ワンプレートランチ", zh: "漢堡排炸蝦拼盤", price: "約 1,380 日圓" }, { rank: "2", jp: "ラーメン / 甘口カレー", zh: "醬油拉麵 / 甘口兒童咖哩", price: "約 850～980 日圓" }, { rank: "3", jp: "キッズバーガーセット", zh: "兒童漢堡套餐", price: "約 800 日圓" }], familyTip: "不辣的醬油拉麵與迷你漢堡最適合容瑄。" },
+      { id: 9, name: "Grill Ippei グリル一平 三宮店", dayTag: "Day3", area: "神戶三宮", hours: "⚠️ 週三休（12/29 必吃）", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280101/28031154/", mapQuery: "グリル一平 三宮店", top3: [{ rank: "1", jp: "オムライス", zh: "招牌薄皮蛋包飯", price: "約 1,100～1,300 日圓" }, { rank: "2", jp: "ヘレビーフカツレツ", zh: "炸菲力牛排", price: "約 2,400 日圓" }, { rank: "3", jp: "スパゲティ・イタリアン", zh: "鐵板拿坡里義大利麵", price: "約 1,100 日圓" }], familyTip: "薄皮蛋包飯滑嫩香甜，炸菲力無筋極嫩。" },
+      { id: 10, name: "HAHAHA CREPE（可麗餅）", dayTag: "Day3", area: "元町／托爾路", hours: "Day 3 下午茶點心", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280102/28039784/", mapQuery: "HAHAHA CREPE 神戸", top3: [{ rank: "1", jp: "カスタードクレープ", zh: "卡士達鮮奶油可麗餅", price: "約 550 日圓" }, { rank: "2", jp: "チョコバナナ", zh: "香蕉巧克力可麗餅", price: "約 580 日圓" }, { rank: "3", jp: "いちごカスタード", zh: "草莓卡士達可麗餅", price: "約 650 日圓" }], familyTip: "餅皮現烤溫熱軟嫩，分一小口給 2 歲寶寶吃剛剛好！" },
+      { id: 12, name: "DORSIA（三宮）", dayTag: "Day4", area: "神戶三宮", hours: "08:00–21:00", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280101/28061632/", mapQuery: "DORSIA 神戸三宮", top3: [{ rank: "1", jp: "厚焼きたまごサンド", zh: "厚燒玉子燒三明治", price: "約 850 日圓" }, { rank: "2", jp: "自家製プリン", zh: "復古硬布丁", price: "約 550 日圓" }, { rank: "3", jp: "ホットケーキ", zh: "厚燒鬆餅", price: "約 850 日圓" }], familyTip: "玉子燒與鬆餅都是 2 歲幼兒最愛。" },
+      { id: 13, name: "Wharf / PORT DINER", dayTag: "Day4", area: "須磨海洋世界", hours: "園區營業時間內", tabelog: "https://s.tabelog.com/tw/hyogo/A2801/A280110/28070192/", mapQuery: "神戸須磨シーワールド", top3: [{ rank: "1", jp: "淡路牛ハンバーグの月見丼", zh: "淡路牛漢堡排丼", price: "約 1,380 日圓" }, { rank: "2", jp: "オルカパンケーキ", zh: "虎鯨造型鬆餅", price: "約 1,200 日圓" }, { rank: "3", jp: "シャチソフトクリーム", zh: "虎鯨雙色霜淇淋", price: "約 650 日圓" }], familyTip: "月見丼可請店員拿掉生蛋黃。" },
+      { id: 14, name: "コメダ珈琲店（客美多咖啡）Harbor CENTER 店", dayTag: "Day5", area: "Harbor CENTER 1F", hours: "07:00–22:00（早餐主選）", tabelog: "https://www.komeda.co.jp/", mapQuery: "コメダ珈琲店 神戸ハーバーランド店", top3: [{ rank: "1", jp: "モーニングサービス（厚切りトースト＋ゆで玉子）", zh: "經典早餐（點飲料免費送厚片吐司＋水煮蛋）", price: "飲料約 ¥500–650" }, { rank: "2", jp: "シロノワール", zh: "招牌冰與火丹麥麵包佐霜淇淋", price: "約 ¥520–780" }, { rank: "3", jp: "ミックストースト / たまごピザトースト", zh: "總匯烤土司 / 雞蛋披薩厚片吐司", price: "約 ¥680–820" }], familyTip: "從 JR 神戶站走過來第一棟就是 Harbor CENTER！厚片吐司軟嫩、水煮蛋好消化，還有 2 歲寶寶超愛的「冰與火丹麥麵包」，吃完直接逛同棟西松屋與 Birthday！" }
+    ];
+
+    const CHECKLIST_CATEGORIES = [
+      { id: "child_clothes", title: "👧 容瑄（2歲）衣物清單（12項）", badge: "耐熱耐烘優先", items: ["防風連帽外套 × 1", "純棉發熱衣 × 4", "中層刷毛上衣 × 4", "刷毛／防風長褲 × 4", "長筒厚襪 × 4", "護腿套 × 2", "毛帽 × 1", "圍脖 × 1", "手套 × 1", "防滑保暖靴 × 1", "睡衣 × 2", "防踢被 × 1"] },
+      { id: "adult_clothes", title: "👫 大人衣物清單（11項）", badge: "洋蔥式三層", items: ["防風防水外套 × 1", "發熱衣 × 3", "中層保暖上衣 × 3", "刷毛／防風長褲 × 3", "毛帽 × 1", "圍脖 × 1", "手套 × 1", "防水防滑短靴 × 1", "厚長筒襪 × 3", "內衣褲 × 3", "睡衣 × 2"] },
+      { id: "carry_on", title: "🎒 隨身後背包（2 個｜15項）", badge: "登機隨身必備", items: ["護照、健保卡、Visit Japan Web 截圖", "信用卡（含訂JR實體卡）、日幣現金", "常備藥、耳溫槍", "尿布", "濕紙巾", "哄睡娃娃、耳機、點讀筆、手冊", "平板", "行動電源（77Wh/20000mAh 符合規定！）", "大疆 Nano、自拍棒（<60cm）", "充電線、充電頭、轉接頭", "兒童餐具、兜兜、吸管", "雙肩背凳", "保溫瓶", "奶粉", "加熱保溫瓶"] },
+      { id: "checked_bag", title: "🧳 託運行李（3 個行李箱｜8項）", badge: "箱中箱策略", items: ["拋棄式毛巾", "牙刷、牙膏、牙線棒", "乳液、凡士林（>100ml託運）", "食物剪刀（託運）", "泰山純水", "防臭垃圾袋", "防踢被", "換洗衣物（預留汽座空間）"] },
+      { id: "medicine", title: "💊 常備藥清單", badge: "診所開立", items: ["【容瑄】退燒藥水／塞劑", "【容瑄】流鼻水／咳嗽／止瀉／止吐／電解質", "【大人】綜合感冒／退燒／喉嚨痛／止瀉／頭痛藥"] }
+    ];
+
+    const SOUVENIR_LIST = ["神岡爸媽", "大勇街媽", "大雅爸", "妹", "如閔", "茗秀", "依軒", "如秀", "車站", "怡捷", "古老闆"];
+    const FIXED_EXPENSES = [
+      { item: "機票（兩大一小・台中直飛神戶）", amount: 49157 },
+      { item: "三宮住宿（連住 4 晚）", amount: 16825 },
+      { item: "神戶牛排 Ishida. 生田新道店", amount: 7658 },
+      { item: "恐龍巴士（XR巴士＋博物館來回套票）", amount: 3223 },
+      { item: "福井住宿（1 晚）", amount: 2818 },
+      { item: "護照辦理（兩位大人）", amount: 2600 },
+      { item: "神戶音樂船（協奏曲號午茶船票）", amount: 2255 },
+      { item: "神戶須磨海洋世界門票", amount: 1285 },
+      { item: "容瑄護照辦理", amount: 900 }
+    ];
+
+    let currentTab = 'itinerary';
+    let selectedDay = 1;
+    function loadState(key, def) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : def; } catch (e) { return def; } }
+    function saveState(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+    let checkedItems = loadState('kf_checked_items', {});
+    let souvenirChecks = loadState('kf_souvenir_checks', {});
+    let souvenirNotes = loadState('kf_souvenir_notes', {});
+    let jpyRate = loadState('kf_jpy_rate', 0.215);
+    let onsiteExpenses = loadState('kf_onsite_expenses', []);
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function openQuickPhraseModal(restaurantId = null) {
+      const modal = document.getElementById('phrase-modal');
+      document.getElementById('modal-icon').textContent = '🗣️';
+      let html = '';
+      if (restaurantId) {
+        const rest = RESTAURANTS_DATA.find(r => r.id === restaurantId);
+        if (rest) {
+          document.getElementById('modal-title').textContent = `${rest.name}｜點餐大字卡`;
+          html += `<div class="bg-dinoLight/80 border border-dino/30 rounded-2xl p-3.5 mb-3"><div class="text-xs font-bold text-dino mb-1">👇 直接指給店員看的人氣餐點：</div><div class="space-y-2.5 mt-2">${rest.top3.map(dish => `<div class="bg-white rounded-xl p-3 border border-[#E5DFD5]"><div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded-md bg-warm text-white text-xs font-bold">NO.${dish.rank}</span><span class="text-xs font-bold text-kobe">${dish.price}</span></div><div class="text-lg font-bold text-ink mt-1">${dish.jp}</div><div class="text-xs text-muted">${dish.zh}</div></div>`).join('')}</div></div>`;
+        }
+      } else {
+        document.getElementById('modal-title').textContent = "🗣️ 親子旅遊日文溝通大字卡";
+      }
+      html += `<div class="text-xs font-bold text-muted uppercase tracking-wider mt-2 mb-1">常用日文短句</div>`;
+      html += COMMON_PHRASES.map(p => `<div class="bg-white rounded-2xl p-3.5 border border-[#E5DFD5]"><span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-kobeLight text-kobe mb-1.5">${p.tag}</span><div class="text-lg font-bold text-ink">${p.jp}</div><div class="text-xs text-muted mt-1">${p.zh}</div></div>`).join('');
+      document.getElementById('modal-body').innerHTML = html;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closePhraseModal() { const m = document.getElementById('phrase-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function closeModalOnBackdrop(e) { if (e.target.id === 'phrase-modal') closePhraseModal(); }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-dino', 'font-bold', 'shadow-2xs');
+        btn.classList.add('text-muted', 'font-medium');
+      });
+      const active = document.getElementById(`nav-${tab}`);
+      if (active) { active.classList.remove('text-muted', 'font-medium'); active.classList.add('bg-white', 'text-dino', 'font-bold', 'shadow-2xs'); }
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderApp() {
+      const container = document.getElementById('app-content');
+      if (currentTab === 'itinerary') container.innerHTML = renderItineraryTab();
+      else if (currentTab === 'diagrams') container.innerHTML = renderDiagramsTab();
+      else if (currentTab === 'shows') container.innerHTML = renderShowsTab();
+      else if (currentTab === 'stay') container.innerHTML = renderStayTab();
+      else if (currentTab === 'tickets') container.innerHTML = renderTicketsTab();
+      else if (currentTab === 'pack') container.innerHTML = renderPackTab();
+    }
+
+    function openExpenseModal() {
+      const modal = document.getElementById('phrase-modal');
+      const fixedTotal = FIXED_EXPENSES.reduce((s, i) => s + i.amount, 0);
+      const jrTwd = Math.round(39100 * jpyRate);
+      const onsiteJpy = onsiteExpenses.reduce((s, i) => s + i.jpy, 0);
+      const onsiteTwd = Math.round(onsiteJpy * jpyRate);
+      const grandTotal = fixedTotal + jrTwd + onsiteTwd;
+      document.getElementById('modal-icon').textContent = '💰';
+      document.getElementById('modal-title').textContent = '花費總覽＆日本現場記帳';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="rounded-2xl p-4 bg-gradient-to-br from-dino to-[#225430] text-white">
+          <div class="text-xs opacity-90">兩大一小 6 天 5 夜總支出統計（行前已付 NT$${fixedTotal.toLocaleString()}）</div>
+          <div class="text-2xl font-bold font-maru mt-1">NT$ ${grandTotal.toLocaleString()}</div>
+          <div class="mt-2 pt-2 border-t border-white/20 text-xs space-y-1">
+            <div class="flex justify-between"><span>JR 來回車票（¥39,100）：</span><span class="font-bold">≈ NT$ ${jrTwd.toLocaleString()}</span></div>
+            <div class="flex justify-between"><span>日本現場記帳：</span><span class="font-bold">¥${onsiteJpy.toLocaleString()}（≈ NT$ ${onsiteTwd.toLocaleString()}）</span></div>
+          </div>
+        </div>
+        <div class="bg-dinoLight/80 border border-dino/30 rounded-2xl p-3.5 text-xs space-y-1.5">
+          <div class="font-bold text-dino">✅ 已刷卡 JR 來回車票（4碼認證碼：3716）</div>
+          <div class="flex justify-between"><span>• 去程預訂編號：<strong>47643</strong>（ID：AEW6673L）</span><span class="font-bold">¥19,050</span></div>
+          <div class="flex justify-between"><span>• 回程預訂編號：<strong>45717</strong>（ID：AEW8917L）</span><span class="font-bold">¥20,050</span></div>
+        </div>
+        <div class="bg-white border border-[#E5DFD5] rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold">💴 新增現場花費</span><div class="text-xs bg-paper px-2 py-1 rounded-lg border border-[#E5DFD5]">匯率 <input type="number" step="0.001" value="${jpyRate}" onchange="updateRateFromModal(this.value)" class="w-14 font-bold text-kobe bg-transparent text-right focus:outline-none" /></div></div>
+          <div class="grid grid-cols-12 gap-2">
+            <input type="text" id="modal-exp-title" placeholder="項目" class="col-span-7 px-3 py-2 rounded-xl bg-paper border border-[#E5DFD5] text-xs" />
+            <input type="number" id="modal-exp-jpy" placeholder="¥" class="col-span-3 px-2 py-2 rounded-xl bg-paper border border-[#E5DFD5] text-xs" />
+            <button onclick="addOnsiteExpenseFromModal()" class="col-span-2 bg-warm text-white font-bold text-xs rounded-xl">新增</button>
+          </div>
+          ${onsiteExpenses.map(e => `<div class="flex justify-between bg-paper px-3 py-2 rounded-xl text-xs"><span><b>${e.title}</b></span><span>¥${e.jpy.toLocaleString()} <button onclick="deleteOnsiteExpenseFromModal(${e.id})" class="text-warm ml-1">✕</button></span></div>`).join('')}
+        </div>
+      `;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function updateRateFromModal(v) { const p = parseFloat(v); if (p > 0) { jpyRate = p; saveState('kf_jpy_rate', jpyRate); openExpenseModal(); } }
+    function addOnsiteExpenseFromModal() {
+      const t = document.getElementById('modal-exp-title').value.trim();
+      const j = parseFloat(document.getElementById('modal-exp-jpy').value);
+      if (!t || isNaN(j) || j <= 0) return showToast('請輸入項目與金額');
+      onsiteExpenses.unshift({ id: Date.now(), title: t, jpy: j, date: new Date().toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' }) });
+      saveState('kf_onsite_expenses', onsiteExpenses); openExpenseModal();
+    }
+    function deleteOnsiteExpenseFromModal(id) { onsiteExpenses = onsiteExpenses.filter(e => e.id !== id); saveState('kf_onsite_expenses', onsiteExpenses); openExpenseModal(); }
+
+    function selectDay(dayNum) { selectedDay = dayNum; renderApp(); }
+
+    function renderItineraryTab() {
+      const dayObj = ITINERARY_DATA.find(d => d.day === selectedDay) || ITINERARY_DATA[0];
+      const dayRestaurants = RESTAURANTS_DATA.filter(r => r.dayTag === `Day${selectedDay}`);
+      const badgeBg = dayObj.themeColor === 'dino' ? 'bg-dino' : (dayObj.themeColor === 'kobe' ? 'bg-kobe' : 'bg-warm');
+      const softBg = dayObj.themeColor === 'dino' ? 'bg-dinoLight text-dino border-dino/20' : (dayObj.themeColor === 'kobe' ? 'bg-kobeLight text-kobe border-kobe/20' : 'bg-warmLight text-warm border-warm/20');
+
+      return `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2.5 mb-2">
+          ${ITINERARY_DATA.map(d => `<button onclick="selectDay(${d.day})" class="shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition border ${d.day === selectedDay ? 'bg-dino text-white border-dino shadow-sm' : 'bg-white text-ink border-[#E5DFD5]'}">Day ${d.day} <span class="opacity-85 font-normal">${d.dateLabel.split('｜')[1]}</span></button>`).join('')}
+        </div>
+        <div class="handbook-card p-4 mb-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white ${badgeBg}">${dayObj.dateLabel}</span>
+            <div class="flex items-center gap-2.5">
+              <button onclick="switchTab('diagrams')" class="text-xs font-bold text-dino underline">看圖解動線</button>
+              ${dayRestaurants.length ? `<a href="#day-food-section" class="text-xs font-bold text-warm underline">本日美食 (${dayRestaurants.length}間) ↓</a>` : ''}
+            </div>
+          </div>
+          <h2 class="text-lg font-bold text-ink font-maru">${dayObj.title}</h2>
+          <p class="text-xs text-muted mt-1.5 bg-paper p-2.5 rounded-xl border border-[#EFECE6]">${dayObj.summary}</p>
+          ${dayObj.alerts ? `<div class="mt-3 space-y-1.5">${dayObj.alerts.map(a => `<div class="text-xs font-medium px-3 py-2 rounded-xl border ${softBg}">${a}</div>`).join('')}</div>` : ''}
+        </div>
+        <div class="relative pl-4 border-l-2 border-dino/30 space-y-3.5 mb-5 ml-1.5">
+          ${dayObj.timeline.map(step => `
+            <div class="relative handbook-card p-4">
+              <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-dino border-2 border-paper"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sand text-ink font-bold text-xs font-maru">⏰ ${step.time}</span>
+                <div class="flex items-center gap-1.5">
+                  ${step.actionBtn ? step.actionBtn : ''}
+                  ${step.mapQuery ? renderNavBtn(step.mapQuery, '📍 導航', 'px-2.5 py-1 rounded-xl bg-kobeLight text-kobe text-xs font-bold active:scale-95 transition', step.title) : ''}
+                </div>
+              </div>
+              <h3 class="text-base font-bold text-ink mt-1">${step.title}</h3>
+              <p class="text-sm text-muted mt-1.5 whitespace-pre-line leading-relaxed">${step.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+        ${dayRestaurants.length ? `
+          <div id="day-food-section" class="scroll-mt-32 mb-5 space-y-3.5">
+            <h3 class="text-base font-bold text-ink font-maru">🍽️ Day ${selectedDay} 精選餐廳＆點餐攻略</h3>
+            ${dayRestaurants.map(r => `
+              <div class="handbook-card p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div><span class="text-xs font-bold text-muted">${r.area}</span><h4 class="text-base font-bold text-ink font-maru">${r.name}</h4><p class="text-xs text-warm font-medium">${r.hours}</p></div>
+                  <div class="flex flex-col gap-1.5 shrink-0">
+                    ${renderNavBtn(r.mapQuery, '📍 導航', 'px-3 py-1.5 rounded-xl bg-kobeLight text-kobe text-xs font-bold text-center active:scale-95 transition', r.name)}
+                    ${renderExternalBtn(r.tabelog, '🔗 網站', 'px-3 py-1.5 rounded-xl bg-sand text-ink text-xs font-bold text-center', r.name)}
+                  </div>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-[#EFECE6] space-y-2">
+                  ${r.top3.map(d => `<div class="bg-paper rounded-xl p-2.5 border border-[#EFECE6]"><div class="flex justify-between"><span class="text-xs font-bold text-warm">NO.${d.rank}</span><span class="text-xs font-bold text-kobe">${d.price}</span></div><div class="text-sm font-bold text-ink">${d.jp}</div><div class="text-xs text-muted">${d.zh}</div></div>`).join('')}
+                </div>
+                <div class="mt-3 bg-dinoLight/75 border border-dino/20 rounded-xl p-3 text-xs text-ink"><strong>👨‍👩‍👧 親子點法：</strong>${r.familyTip}</div>
+                <button onclick="openQuickPhraseModal(${r.id})" class="mt-3 w-full py-2.5 rounded-xl bg-warmLight text-warm border border-warm/30 font-bold text-xs">🗣️ 點擊放大日文點餐卡</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${dayObj.extras ? `<div class="space-y-3.5 mb-4">${dayObj.extras.map(ex => `<div class="handbook-card p-4"><div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><div class="px-3 py-1 rounded-xl bg-warmLight text-warm font-bold text-xs">${ex.badge}</div>${ex.actionBtn ? ex.actionBtn : ''}${ex.linkUrl ? renderExternalBtn(ex.linkUrl, ex.linkLabel || '開啟連結 ↗', 'px-3 py-1 rounded-xl bg-dino text-white text-xs font-bold', ex.badge) : ''}</div><ul class="space-y-2 text-sm text-ink leading-relaxed">${ex.items.map(i => `<li class="flex items-start gap-2"><span class="text-dino font-bold">•</span><span>${i}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+      `;
+    }
+
+    function renderDiagramsTab() {
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">🗺️</span>
+            <h2 class="text-base sm:text-lg font-bold text-ink font-maru">關鍵交通與場館圖解說明</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-warmLight text-warm text-xs font-bold">6 大圖解卡</span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="handbook-card p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-ink font-maru">A. Port Liner 三宮站 ⇄ JR三宮空橋與寄物</h3>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-dinoLight text-dino text-[11px] font-bold">全程有屋簷</span>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2.5 text-center text-xs">
+              <div class="grid grid-cols-11 items-center gap-1">
+                <div class="col-span-4 bg-warmLight/80 border-2 border-warm rounded-xl p-2"><div class="font-bold text-warm">Port Liner 三宮站</div><div class="text-[10px] mt-1">買動物王國套票（僅現金）</div></div>
+                <div class="col-span-1 text-dino font-bold">⇄</div>
+                <div class="col-span-3 bg-kobeLight/80 border-2 border-kobe rounded-xl p-2"><div class="font-bold text-kobe">Mint Kobe 2F</div><div class="text-[10px] mt-1">備用置物櫃</div></div>
+                <div class="col-span-3 bg-dinoLight/80 border-2 border-dino rounded-xl p-2"><div class="font-bold text-dino">JR 三宮站東口</div><div class="text-[10px] mt-1">大型置物櫃</div></div>
+              </div>
+              <div class="bg-red-50 border border-red-200 rounded-xl p-2 text-[11px] text-red-700 font-bold">🚧 避開地面施工，請直接走 2F 室內空橋</div>
+              <div class="pt-1">
+                <img src="456.JPG" alt="JR 三宮站行李寄放位置與步行指南"
+                  onclick="openImageModal('456.JPG', 'JR 三宮站行李寄放位置與步行指南')"
+                  class="w-full h-auto rounded-xl border border-[#E5DFD5] shadow-2xs cursor-pointer active:scale-99 transition" />
+                <div class="text-[11px] text-muted mt-1.5">👆 點擊圖片可放大檢視（需與本 HTML 檔放同一資料夾）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-ink font-maru">B. JR 敦賀站（1F ⇄ 3F）多票疊投轉乘圖解</h3>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">去8分／回12分</span>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center gap-2.5 bg-dinoLight/85 border-2 border-dino rounded-xl p-2.5"><span class="px-2 py-1 rounded-lg bg-dino text-white font-bold">3F</span><div><b>北陸新幹線月台</b>｜去程 16:39 Tsurugi 30【4車 20ABC】／回程 17:02 Tsurugi 33【6車 1ABC】</div></div>
+              <div class="text-center text-[11px] font-bold text-muted">▲ 去程上 3F ／ ▼ 回程下 2F</div>
+              <div class="flex items-center gap-2.5 bg-warmLight/90 border-2 border-warm rounded-xl p-2.5"><span class="px-2 py-1 rounded-lg bg-warm text-white font-bold">2F</span><div><b>新幹線轉乘改札口</b>｜乘車券＋雷鳥券＋新幹線券「全部疊一起投入」後取回！</div></div>
+              <div class="text-center text-[11px] font-bold text-muted">▲ 去程上 2F ／ ▼ 回程下 1F</div>
+              <div class="flex items-center gap-2.5 bg-kobeLight/85 border-2 border-kobe rounded-xl p-2.5"><span class="px-2 py-1 rounded-lg bg-kobe text-white font-bold">1F</span><div><b>在來線特急月台</b>｜去程 16:31 雷鳥 29【5車 18ABC】／回程 17:14 雷鳥 34【5車 2ABC】</div></div>
+              <div class="pt-1 text-center">
+                <img src="123.JPG" alt="JR 敦賀站轉乘指南（1F ⇄ 3F）"
+                  onclick="openImageModal('123.JPG', 'JR 敦賀站轉乘指南（1F ⇄ 3F）')"
+                  class="w-full h-auto rounded-xl border border-[#E5DFD5] shadow-2xs cursor-pointer active:scale-99 transition" />
+                <div class="text-[11px] text-muted mt-1.5">👆 點擊圖片可放大檢視（需與本 HTML 檔放同一資料夾）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-ink font-maru">C. 福井車站周邊「恐龍景點」夜間散步路線</h3>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-dinoLight text-dino text-[11px] font-bold">17:00 全面點燈</span>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-[#E5DFD5]"><span class="px-2 py-1 rounded-lg bg-dino text-white font-bold shrink-0">① 西口廣場</span><div><strong>恐龍廣場＆45m巨型3D壁畫</strong>：3隻會動會叫機械恐龍。</div></div>
+              <div class="text-center text-muted font-bold text-[11px]">⬇ 穿過車站大廳（拍「恐龍博士」化石長椅）</div>
+              <div class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-[#E5DFD5]"><span class="px-2 py-1 rounded-lg bg-kobe text-white font-bold shrink-0">② 東口廣場</span><div><strong>三角龍親子雕塑＆越前鐵道壁畫</strong>。</div></div>
+              <div class="text-center text-muted font-bold text-[11px]">⬇ 晚餐吃麥當勞・步行 5–7 分鐘</div>
+              <div class="flex items-center gap-2 bg-warmLight/80 p-2.5 rounded-xl border border-warm/30"><span class="px-2 py-1 rounded-lg bg-warm text-white font-bold shrink-0">③ 福井住宿</span><div><strong>貸切民泊 手寄の宿</strong>（福井市手寄1丁目17-18）。</div></div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-ink font-maru">D. 神戶動物王國 園區分區與體驗地圖</h3>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">10:00–17:00</span>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs text-center">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-white border-2 border-dino/60 rounded-xl p-2"><div class="font-bold text-dino">INSIDE 室內園區</div><div class="text-[11px] mt-1">睡蓮池貓頭鷹・貓狗/兔兔互動區・非洲濕地・熱帶雨林（水豚/陸龜）・風的體育場</div></div>
+                <div class="bg-white border-2 border-kobe/50 rounded-xl p-2"><div class="font-bold text-kobe">OUTSIDE 戶外園區</div><div class="text-[11px] mt-1">🐧 企鵝海岸（搶 11:00 餵企鵝整理券）・羊之丘・羊駝空間</div></div>
+              </div>
+              <div class="pt-1">
+                <img src="111.JPG" alt="神戶動物王國 園區分區與體驗指南（10:00–17:00）"
+                  onclick="openImageModal('111.JPG', '神戶動物王國 園區分區與體驗指南（10:00–17:00）')"
+                  class="w-full h-auto rounded-xl border border-[#E5DFD5] shadow-2xs cursor-pointer active:scale-99 transition" />
+                <div class="text-[11px] text-muted mt-1.5">👆 點擊圖片可放大檢視（需與本 HTML 檔放同一資料夾）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-ink font-maru">E. 須磨海洋世界 三大館與 3F 連通道圖解</h3>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">地面不相通</span>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs text-center">
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-kobeLight border-2 border-kobe rounded-xl p-2"><b>Aqua Live</b><div class="text-[10px] mt-1">13:45 企鵝散步・15:00 大洋槽餵食</div></div>
+                <div class="bg-indigo-50 border-2 border-indigo-400 rounded-xl p-2"><b>Dolphin 海豚館</b><div class="text-[10px] mt-1">10:30 首場秀<br/><span class="text-amber-800 font-bold">由此館 3F 連通道往水族館</span></div></div>
+                <div class="bg-rose-50 border-2 border-rose-400 rounded-xl p-2"><b>Orca 虎鯨館</b><div class="text-[10px] mt-1">11:15 殺人鯨秀・PORT DINER</div></div>
+              </div>
+              <div class="pt-1">
+                <img src="222.JPG" alt="須磨海洋世界 三大館與 3F 連通道指南"
+                  onclick="openImageModal('222.JPG', '須磨海洋世界 三大館與 3F 連通道指南')"
+                  class="w-full h-auto rounded-xl border border-[#E5DFD5] shadow-2xs cursor-pointer active:scale-99 transition" />
+                <div class="text-[11px] text-muted mt-1.5">👆 點擊圖片可放大檢視（需與本 HTML 檔放同一資料夾）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShowsTab() {
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">🕒</span>
+            <h2 class="text-base sm:text-lg font-bold text-ink font-maru">表演＆餵食體驗時刻表</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-dinoLight text-dino text-xs font-bold">Day 3 & Day 4</span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="handbook-card p-4 border-l-4 border-l-dino">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-dino text-white text-[11px] font-bold">Day 3｜12/29 (二)</span>
+                <h3 class="text-base font-bold text-ink font-maru mt-1">🦩 神戶動物王國（10:00–17:00）</h3>
+              </div>
+              <button onclick="openImageModal('111.JPG', '神戶動物王國 園區分區與體驗指南（10:00–17:00）')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-dinoLight text-dino text-xs font-bold border border-dino/20 active:scale-95 transition">🗺️ 看園區圖</button>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐧 企鵝海岸：餵企鵝點心</div><div class="text-muted mt-0.5">提前 30 分領整理券・限 25 組・¥200</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-warmLight text-warm font-bold shrink-0">11:00 / 15:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🦅 風的體育場：鳥飛行秀</div><div class="text-muted mt-0.5">精彩必看，建議提前 15 分就座</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">11:30 / 15:00</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🦉 睡蓮池：貓頭鷹合照</div><div class="text-muted mt-0.5">每組 ¥300</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-kobeLight text-kobe font-bold shrink-0">12:15 / 14:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐕 風的體育場：狗狗秀</div><div class="text-muted mt-0.5">室內場地全天候無雨</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">13:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐈🐇 互動北區：貓狗／兔兔互動</div><div class="text-muted mt-0.5">貓狗免費／兔 ¥100（提前 20 分領券）</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-sand text-ink font-bold shrink-0">場次制</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🌿 熱帶雨林／羊之丘：餵水豚・陸龜・羊駝</div><div class="text-muted mt-0.5">各體驗約 ¥100</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-sand text-ink font-bold shrink-0">隨時體驗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4 border-l-4 border-l-kobe">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-kobe text-white text-[11px] font-bold">Day 4｜12/30 (三)</span>
+                <h3 class="text-base font-bold text-ink font-maru mt-1">🐬 須磨海洋世界（10:00–18:00）</h3>
+              </div>
+              <button onclick="openImageModal('222.JPG', '須磨海洋世界 三大館與 3F 連通道指南')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-kobeLight text-kobe text-xs font-bold border border-kobe/20 active:scale-95 transition">🗺️ 看三館圖</button>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐋 虎鯨秀（Orca Stadium）</div><div class="text-muted mt-0.5">★ 11:15 首選必看！建議提前 20–30 分入場</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold shrink-0">11:15 / 12:45<br/>14:45 / 17:00</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐬 海豚秀（Dolphin Stadium）</div><div class="text-muted mt-0.5">★ 10:30 開園首場！</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-kobeLight text-kobe font-bold shrink-0">10:30 / 12:00<br/>13:30 / 15:45 / 17:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐧 企鵝戶外散步（Aqua Live）</div><div class="text-muted mt-0.5">由海豚館 3F 連通道前往最省力</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">13:45</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐠 大洋槽餵食（Aqua Live）</div><div class="text-muted mt-0.5">巨大水槽近距離觀賞</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">15:00</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🦭 海獅／海豹餵食</div><div class="text-muted mt-0.5">海獅 12:30 / 15:30｜海豹 12:45 / 15:45</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-sand text-ink font-bold shrink-0">雙場次</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStayTab() {
+      return `
+        <div class="space-y-4">
+          <div class="handbook-card p-4 border-l-4 border-l-kobe">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-kobe text-white text-[11px] font-bold">12/28 – 1/1 連住4晚</span>
+                <h2 class="text-base font-bold text-ink font-maru mt-1">🏨 神戶三宮住宿與周邊機能</h2>
+              </div>
+              ${renderNavBtn("3-chōme-1-8 Onoedōri, Chuo Ward, Kobe, Hyogo 651-0088", '📍 住宿導航', 'shrink-0 px-3 py-1.5 rounded-xl bg-kobeLight text-kobe text-xs font-bold border border-kobe/20 active:scale-95 transition', '神戶三宮住宿')}
+            </div>
+
+            <div class="bg-paper p-2.5 rounded-xl border border-[#EFECE6] text-xs font-medium text-ink mb-3 select-all">
+              📍 地址：3-chōme-1-8 Onoedōri, Chuo Ward, Kobe, Hyogo 651-0088 日本
+            </div>
+
+            <div class="bg-kobeLight/70 border border-kobe/20 rounded-xl p-3 text-xs text-ink space-y-1.5 mb-3">
+              <div class="font-bold text-kobe">🚶 從 JR 三宮站步行至住宿路線（雨天也不怕）：</div>
+              <p><strong>1. 前半段（地下街可通行）：</strong>從 JR 三宮站出發進入「三宮地下街（Santica）」，一路往東或往南方向（朝阪神三宮站、M-INT KOBE 或御幸通地下連通道）前進。</p>
+              <p><strong>2. 後半段（地面段）：</strong>從地下街東側出口（靠近國際會館或三宮東側出口）走回地面，再步行約 <strong>2～3 分鐘</strong>即達（位於國道 2 號以北、靠近御幸通街區）。</p>
+            </div>
+
+            <div class="mb-3">
+              <div class="text-xs font-bold text-muted mb-1.5">🛍️ 住宿出發至各大商圈步行時間：</div>
+              <div class="grid grid-cols-2 gap-1.5 text-xs">
+                <div class="bg-paper px-2.5 py-2 rounded-xl border border-[#EFECE6] flex justify-between"><span class="font-bold">Mint 神戶</span><span class="text-dino font-bold">3–5 分</span></div>
+                <div class="bg-paper px-2.5 py-2 rounded-xl border border-[#EFECE6] flex justify-between"><span class="font-bold">EKIZO 三宮</span><span class="text-dino font-bold">5–8 分</span></div>
+                <div class="bg-paper px-2.5 py-2 rounded-xl border border-[#EFECE6] flex justify-between"><span class="font-bold">三宮中心街</span><span class="text-dino font-bold">7–10 分</span></div>
+                <div class="bg-paper px-2.5 py-2 rounded-xl border border-[#EFECE6] flex justify-between"><span class="font-bold">中央廣場</span><span class="text-dino font-bold">8–12 分</span></div>
+                <div class="bg-paper px-2.5 py-2 rounded-xl border border-[#EFECE6] flex justify-between col-span-2"><span class="font-bold">神戶三宮高架商店街（Piazza Kobe）</span><span class="text-dino font-bold">10–15 分</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-warm mb-1.5">🛒 回住宿順路採買深夜超市（買水果/優格/早餐）：</div>
+              <div class="space-y-2 text-xs">
+                <div class="bg-paper p-2.5 rounded-xl border border-[#EFECE6] flex items-center justify-between gap-2">
+                  <div><div class="font-bold text-ink">KOHYO 三宮店（Mint 神戶 B1）</div><div class="text-muted mt-0.5">營業至 23:00｜熟食、便當與生鮮水果齊全</div></div>
+                  ${renderNavBtn("KOHYO 三宮店", '📍 導航', 'shrink-0 px-2.5 py-1 rounded-lg bg-white border border-[#D8D1C5] text-kobe font-bold active:scale-95 transition', 'KOHYO 三宮店')}
+                </div>
+                <div class="bg-paper p-2.5 rounded-xl border border-[#EFECE6] flex items-center justify-between gap-2">
+                  <div><div class="font-bold text-ink">AEON FOOD STYLE by daiei</div><div class="text-muted mt-0.5">營業至 23:00｜大型綜合超市，零食飲品與特價熟食豐富</div></div>
+                  ${renderNavBtn("イオンフードスタイル神戸三宮店", '📍 導航', 'shrink-0 px-2.5 py-1 rounded-lg bg-white border border-[#D8D1C5] text-kobe font-bold active:scale-95 transition', 'AEON FOOD STYLE 三宮')}
+                </div>
+                <div class="bg-paper p-2.5 rounded-xl border border-[#EFECE6] flex items-center justify-between gap-2">
+                  <div><div class="font-bold text-ink">ikari 神戶三宮店（三宮ビル北館 B1）</div><div class="text-muted mt-0.5">營業至 21:00｜精緻高級超市，推薦乳製品、起司與進口零食</div></div>
+                  ${renderNavBtn("いかり 神戸三宮店", '📍 導航', 'shrink-0 px-2.5 py-1 rounded-lg bg-white border border-[#D8D1C5] text-kobe font-bold active:scale-95 transition', 'ikari 神戶三宮店')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4 border-l-4 border-l-dino">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-dino text-white text-[11px] font-bold">12/27 住1晚</span>
+                <h2 class="text-base font-bold text-ink font-maru mt-1">🦖 貸切民泊 手寄の宿（福井）</h2>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0">
+                ${renderNavBtn("福井県福井市手寄1丁目17-18", '📍 住宿導航', 'px-3 py-1.5 rounded-xl bg-dinoLight text-dino text-xs font-bold border border-dino/20 active:scale-95 transition text-center', '貸切民泊 手寄の宿')}
+                ${renderExternalBtn("https://www.booking.com/Share-2g8uvi", '🔗 Booking', 'px-3 py-1.5 rounded-xl bg-sand text-ink text-xs font-bold border border-[#DCD5C9] text-center', 'Booking 頁面：手寄の宿')}
+              </div>
+            </div>
+
+            <div class="bg-paper p-2.5 rounded-xl border border-[#EFECE6] text-xs font-medium text-ink mb-2.5 select-all">
+              📍 地址：〒910-0858 福井県福井市手寄1丁目17-18
+            </div>
+
+            <div class="bg-dinoLight/70 border border-dino/20 rounded-xl p-2.5 text-xs text-dino font-bold mb-2.5 flex flex-wrap gap-x-4 gap-y-1">
+              <span>🕒 入住：16:00 起</span>
+              <span>🕙 退房：10:00 前</span>
+              <span>🦕 附設恐龍主題房！</span>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-ink leading-relaxed">
+              <li>• <strong>步行距離：</strong>距離 JR 福井車站東口步行約 <strong>5–7 分鐘</strong>，隔天一早搭 09:40 恐龍巴士非常近。</li>
+              <li>• <strong>房型與設備：</strong>一日一組限定 1F 包棟（含廚房、洗衣機、Wi-Fi、免治馬桶，2F 為管理人區域不可進入）。</li>
+              <li>• <strong>超商補給：</strong>福井車站西口出站不遠處即有 Lawson、7-11 便利商店及 Happiring 商場可補給牛奶與宵夜。</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTicketsTab() {
+      return `
+        <div class="space-y-4">
+          <div class="handbook-card p-4 border-l-4 border-l-kobe">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-kobe text-white text-[11px] font-bold">✅ 已登錄完成（2大1小）</span>
+                <h2 class="text-base font-bold text-ink font-maru mt-1">📲 Visit Japan Web 入境＆海關 QR Code</h2>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-kobeLight text-kobe text-[11px] font-bold">點擊放大掃描</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <button onclick="openImageModal('vjw_dad.PNG', '爸爸｜LIAO CHIEN-CHENG（Visit Japan Web QR）')" class="bg-paper border-2 border-kobe/25 rounded-2xl p-2 active:scale-95 transition">
+                <img src="vjw_dad.PNG" alt="爸爸 VJW QR" class="w-full h-24 object-cover rounded-xl bg-white border border-[#E5DFD5]" />
+                <div class="text-xs font-bold text-ink mt-1.5">👨 爸爸</div>
+                <div class="text-[10px] text-muted truncate">CHIEN-CHENG</div>
+              </button>
+              <button onclick="openImageModal('vjw_mom.PNG', '媽媽｜LIN YI-JU（Visit Japan Web QR）')" class="bg-paper border-2 border-kobe/25 rounded-2xl p-2 active:scale-95 transition">
+                <img src="vjw_mom.PNG" alt="媽媽 VJW QR" class="w-full h-24 object-cover rounded-xl bg-white border border-[#E5DFD5]" />
+                <div class="text-xs font-bold text-ink mt-1.5">👩 媽媽</div>
+                <div class="text-[10px] text-muted truncate">YI-JU</div>
+              </button>
+              <button onclick="openImageModal('vjw_kid.PNG', '容瑄｜LIAO RONG-XUAN（Visit Japan Web QR）')" class="bg-paper border-2 border-kobe/25 rounded-2xl p-2 active:scale-95 transition">
+                <img src="vjw_kid.PNG" alt="容瑄 VJW QR" class="w-full h-24 object-cover rounded-xl bg-white border border-[#E5DFD5]" />
+                <div class="text-xs font-bold text-ink mt-1.5">👧 容瑄</div>
+                <div class="text-[10px] text-muted truncate">RONG-XUAN</div>
+              </button>
+            </div>
+            <p class="text-[11px] text-muted mt-2.5 bg-paper p-2 rounded-xl border border-[#EFECE6]">
+              💡 <strong>上傳檔名提醒：</strong>請將三張 QR Code 截圖與本 <code>index.html</code> 放在同一個 GitHub 資料夾，檔名分別為 <strong><code>vjw_dad.PNG</code></strong>、<strong><code>vjw_mom.PNG</code></strong>、<strong><code>vjw_kid.PNG</code></strong>。點擊任一張卡片即可全螢幕放大掃描！
+            </p>
+          </div>
+
+          <div class="handbook-card p-4 border-l-4 border-l-warm">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-warm text-white text-[11px] font-bold">星宇航空 STARLUX｜經濟艙</span>
+                <h2 class="text-base font-bold text-ink font-maru mt-1">✈️ 台中 ⇄ 神戶 直飛航班資訊</h2>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs text-ink">
+              <div class="bg-paper p-3 rounded-xl border border-[#EFECE6] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-dino">去程 12/27（日）｜JX306</div>
+                  <div class="mt-0.5">09:00 臺中機場 (RMQ) 2航廈 ➔ 12:30 神戶機場 (UKB) 2航廈</div>
+                </div>
+                <span class="px-2 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">2h30m</span>
+              </div>
+              <div class="bg-paper p-3 rounded-xl border border-[#EFECE6] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-kobe">回程 01/01（五）｜JX307</div>
+                  <div class="mt-0.5">13:30 神戶機場 (UKB) 2航廈 ➔ 16:00 臺中機場 (RMQ) 2航廈</div>
+                </div>
+                <span class="px-2 py-1 rounded-lg bg-kobeLight text-kobe font-bold shrink-0">3h30m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4 border-l-4 border-l-dino">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-dino text-white text-[11px] font-bold">✅ 已完成刷卡訂位（2大1小）</span>
+                <h2 class="text-base font-bold text-ink font-maru mt-1">🚆 神戶 ⇄ 福井 JR 來回車票與座位憑證</h2>
+              </div>
+              ${renderExternalBtn(JR_WEST_BOOKING_URL, '🚆 JR官網查詢', 'shrink-0 px-3 py-1.5 rounded-xl bg-dino text-white text-xs font-bold shadow-2xs', 'JR 西日本官網查詢')}
+            </div>
+            <div class="bg-dinoLight/60 border border-dino/20 rounded-xl p-3 text-xs text-ink space-y-2">
+              <div class="bg-white p-2.5 rounded-lg border border-dino/20 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <strong class="text-dino">🟦 12/27（日）去程：Sannomiya ➔ Fukui</strong>
+                  <span class="px-2 py-0.5 rounded bg-dino text-white font-bold">取票編號：47643｜認證碼：3716（ID：AEW6673L）</span>
+                </div>
+                <div>• <strong>第 1 段</strong>：三宮搭新快速（可提早搭 14:22 或標準 14:37，<b>免額外買票</b>）➔ 大阪</div>
+                <div>• <strong>第 2 段</strong>：Thunder-Bird 29（15:09 大阪發 ➔ 16:31 敦賀）｜<strong>5號車 18號A座・18號B座・18號C座</strong></div>
+                <div>• <strong>第 3 段</strong>：Tsurugi 30（16:39 敦賀發 ➔ 17:00 福井）｜<strong>4號車 20號A座・20號B座・20號C座</strong></div>
+                <div class="text-muted">• <strong>已付金額</strong>：¥19,050（大人 2 人＋兒童 1 人・Regular ticket 含普通乘車票）</div>
+              </div>
+
+              <div class="bg-white p-2.5 rounded-lg border border-kobe/20 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <strong class="text-kobe">🟩 12/28（一）回程：Fukui ➔ Sannomiya</strong>
+                  <span class="px-2 py-0.5 rounded bg-kobe text-white font-bold">取票編號：45717｜認證碼：3716（ID：AEW8917L）</span>
+                </div>
+                <div>• <strong>第 1 段</strong>：Tsurugi 33（16:41 福井發 ➔ 17:02 敦賀）｜<strong>6號車 1號A座・1號B座・1號C座</strong></div>
+                <div>• <strong>第 2 段</strong>：Thunder-Bird 34（17:14 敦賀發 ➔ 18:39 終點大阪）｜<strong>5號車 2號A座・2號B座・2號C座</strong></div>
+                <div>• <strong>第 3 段</strong>：大阪轉新快速 18:45 發（或延後搭 19:00，<b>免額外買票</b>）➔ 19:07／19:21 回三宮</div>
+                <div class="text-muted">• <strong>已付金額</strong>：¥20,050（大人 2 人＋兒童 1 人・Regular ticket 含普通乘車票）</div>
+              </div>
+
+              <div class="pt-0.5">
+                • <strong>領票＆搭車防雷：</strong>必帶<strong>原刷卡實體信用卡</strong>（不支援 Apple Pay），12/27 在 JR 三宮綠色機台輸入 5 位數預訂編號「<strong>47643</strong>」與「<strong>45717</strong>」＋ 4 碼認證碼「<strong>3716</strong>」一次領齊去回程；進站一律<strong>插紙本乘車券、勿刷 IC 卡</strong>；敦賀 2F 轉乘閘門將所有車票<strong>疊投後取回</strong>。
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4">
+            <h2 class="text-base font-bold text-ink font-maru mb-2">🛫 神戶機場航廈＆Visit Japan Web</h2>
+            <div class="space-y-2.5 text-xs text-ink leading-relaxed">
+              <div class="bg-paper p-3 rounded-xl border border-[#EFECE6]">
+                <div class="font-bold text-dino mb-1">第一航廈（建議報到前、安檢前去逛）</div>
+                <p>• <strong>3F 美食廣場「SORAMOGU」</strong>：Royal Host、上島珈琲店、なか卯、神戶人氣餃子店「ぎょうざの店 ひょうたん」，大片落地窗可看飛機起降。</p>
+                <p class="mt-1">• <strong>4F 屋頂展望台＆微型藝術博物館</strong>：可看停機坪與海景，免費參觀<strong>田中達也微型藝術常設博物館（ミニチュアの世界）</strong>。</p>
+              </div>
+              <div class="bg-paper p-3 rounded-xl border border-[#EFECE6]">
+                <div class="font-bold text-kobe mb-1">第二航廈（國際線航廈）＆ Visit Japan Web</div>
+                <p>• <strong>2F 休息區</strong>：六甲牧場咖啡店、兒童角落、室外展望露台。</p>
+                <p class="mt-1">• <strong>Visit Japan Web</strong>：已全部完成登錄！點擊上方三張卡片即可直接全螢幕放大給海關掃描。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4 border-l-4 border-l-warm">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-base font-bold text-ink font-maru">💳 日本退稅新制 12 大重點</h2>
+              <span class="px-2 py-0.5 rounded-md bg-warmLight text-warm text-xs font-bold">返台必讀</span>
+            </div>
+            <div class="bg-warmLight/70 rounded-xl p-2.5 mb-2.5 text-xs font-bold text-warm">
+              ⚠️ 刷 CUBE 卡、退永豐幣倍卡｜⚠️ 國泰申請信箱驗證碼
+            </div>
+            <ol class="space-y-1.5 text-xs text-ink leading-relaxed list-decimal pl-4">
+              <li>結帳時一樣要出示店員護照。</li>
+              <li>拿到明細單據務必保留，上面有 QR Code 是登錄退稅資料網站的傳送門。</li>
+              <li>不一定要立刻登錄信用卡等退稅資料，<strong>回台 90–180 天內</strong>都可以補登。</li>
+              <li>線上登錄的是補上退稅資料（信用卡號、帳戶資料、護照資料），消費明細店員刷護照時已處理。</li>
+              <li><strong>抵達機場先去審查退稅資格，完成後再去託運！</strong></li>
+              <li><strong>切記不要將退稅商品放入託運行李</strong>（需隨身攜帶備查）。</li>
+              <li>抵達神戶機場後，前往自助退稅機台（<strong>神戶機場第 2 航廈 1 樓</strong>）掃描護照與購物紀錄，判定是否需要人工查驗（<strong>綠燈過關，紅燈則需至海關查驗櫃台</strong>）。</li>
+              <li>如需審查，確認海關審查完成後，再去航空公司櫃檯辦理行李託運。</li>
+              <li>因不退現金無需排隊領現金，完成機台確認並託運行李後，通過安檢與出境審查即可前往登機門。</li>
+              <li>日本 8 大機場設置退稅機台：成田、羽田、福岡、新千歲、<strong>神戶</strong>、關西、中部名古屋、沖繩那霸。</li>
+              <li>不會限制刷哪張卡就要退哪張，可以自己選；現金或西瓜卡消費也可以退稅進指定信用卡。</li>
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCheckItem(id) { checkedItems[id] = !checkedItems[id]; saveState('kf_checked_items', checkedItems); renderApp(); }
+    function toggleSouvenir(name) { souvenirChecks[name] = !souvenirChecks[name]; saveState('kf_souvenir_checks', souvenirChecks); renderApp(); }
+    function updateSouvenirNote(name, note) { souvenirNotes[name] = note; saveState('kf_souvenir_notes', souvenirNotes); }
+    function resetAllChecks() { checkedItems = {}; souvenirChecks = {}; saveState('kf_checked_items', {}); saveState('kf_souvenir_checks', {}); renderApp(); }
+
+    function renderPackTab() {
+      let total = 0, done = 0;
+      CHECKLIST_CATEGORIES.forEach(c => c.items.forEach((_, i) => { total++; if (checkedItems[`${c.id}_${i}`]) done++; }));
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return `
+        <div class="handbook-card p-4 mb-4">
+          <div class="flex justify-between mb-1.5"><h2 class="text-base font-bold font-maru">🧳 行李＆常備藥打包進度</h2><button onclick="resetAllChecks()" class="text-xs text-muted underline">重置</button></div>
+          <div class="flex justify-between text-xs font-bold text-dino mb-1"><span>已完成 ${done} / ${total}</span><span>${pct}%</span></div>
+          <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden"><div class="h-full bg-dino" style="width:${pct}%"></div></div>
+        </div>
+        <div class="space-y-4 mb-5">
+          ${CHECKLIST_CATEGORIES.map(c => `<div class="handbook-card p-4"><h3 class="text-sm font-bold mb-2.5">${c.title}</h3><div class="space-y-2">${c.items.map((t, i) => { const id = `${c.id}_${i}`; const ck = !!checkedItems[id]; return `<div><input type="checkbox" id="${id}" class="check-item hidden" ${ck ? 'checked' : ''} onchange="toggleCheckItem('${id}')" /><label for="${id}" class="flex items-start gap-2.5 cursor-pointer"><span class="check-box mt-0.5 w-5 h-5 rounded-md border-2 border-[#C8C2B8] flex items-center justify-center shrink-0">${ck ? '<span class="text-white text-xs font-bold">✓</span>' : ''}</span><span class="check-text text-sm">${t}</span></label></div>`; }).join('')}</div></div>`).join('')}
+        </div>
+        <div class="handbook-card p-4">
+          <h3 class="text-base font-bold font-maru mb-3">🎁 伴手禮送禮追蹤（11位）</h3>
+          <div class="space-y-2">${SOUVENIR_LIST.map(p => `<div class="flex items-center gap-2 bg-paper p-2 rounded-xl"><button onclick="toggleSouvenir('${p}')" class="w-6 h-6 rounded-lg border-2 ${souvenirChecks[p] ? 'bg-warm border-warm text-white' : 'bg-white border-[#C8C2B8]'}">${souvenirChecks[p] ? '✓' : ''}</button><span class="text-sm font-bold w-20 shrink-0">${p}</span><input type="text" value="${souvenirNotes[p] || ''}" oninput="updateSouvenirNote('${p}', this.value)" placeholder="備註買什麼" class="w-full text-xs bg-white border border-[#E5DFD5] rounded-lg px-2 py-1" /></div>`).join('')}</div>
+        </div>
+      `;
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
