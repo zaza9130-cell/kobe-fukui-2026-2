@@ -301,6 +301,7 @@
     }
 
     const COMMON_PHRASES = [
+      { jp: "レンズは入れずに、フレームだけ購入したいです。（台湾でレンズを作ります）", zh: "我不想配鏡片，只想單買鏡框，要帶回台灣配鏡片。", tag: "👓 買眼鏡空框必備" },
       { jp: "大根おろしは別添えでお願いします。", zh: "請幫我把蘿蔔泥另外放（不要直接淋在蕎麥麵上）。", tag: "福井蕎麥麵必備" },
       { jp: "子供用の取り皿とスプーン、フォークをお願いします。", zh: "請給我兒童用的分裝小碗、湯匙和叉子。", tag: "餐廳用餐必備" },
       { jp: "子供が食べるので、生卵は抜いていただけますか？", zh: "因為小朋友要吃，請問可以拿掉生蛋黃嗎？", tag: "月見丼／漢堡排" },
@@ -412,19 +413,20 @@
       {
         day: 3,
         dateLabel: "Day 3｜12/29 (二)",
-        title: "神戶動物王國（玩到盡興！）➔ 神戶阪急／大丸買汽座 ➔ 洋食 Grill Ippei",
+        title: "神戶動物王國（玩到盡興！）➔ 神戶阪急買汽座＆999.9 ➔ 洋食 Grill Ippei",
         themeColor: "kobe",
-        summary: "西村咖啡早餐 ➔ 神戶動物王國（延長玩至 15:30！）➔ 15:50 神戶阪急／大丸神戶店買兒童汽座（叫車2–5分直達住宿！）➔ HAHAHA CREPE 點心 ➔ 晚餐 Grill Ippei",
+        summary: "西村咖啡早餐 ➔ 神戶動物王國（延長玩至 15:30！）➔ 15:50 神戶阪急／大丸神戶店買兒童汽座＆本館 7F 999.9 鏡框（叫車2–5分直達住宿！）➔ HAHAHA CREPE 點心 ➔ 晚餐 Grill Ippei",
         alerts: [
           "⚠️ Port Liner 三宮站服務中心（售票機左側）買「神戶動物王國套票（僅現金）」",
           "💺 已拉長神戶動物王國停留時間！玩到 15:30 再回三宮買汽座（首選距住宿步行3–5分的神戶阪急），買完叫計程車 2–5 分鐘回住宿卸貨！",
+          "👓 順路買眼鏡：神戶阪急本館 7F 有「999.9（フォーナインズ）」直營專櫃，可單買空框並一起辦退稅（單買空框日文請點右上角「日文大字卡」）！",
           "⚠️ Grill Ippei 週三公休且 12/31 起年休，今天是唯一機會！"
         ],
         timeline: [
           { time: "08:15", title: "早餐：西村咖啡 三宮店（にしむら珈琲店）", desc: "住宿步行 11 分鐘（08:00–23:00）。推薦「早餐水果盅套餐」＋「沙拉套餐」。", mapQuery: "神戸にしむら珈琲店 三宮店" },
           { time: "09:40", title: "Port Liner 三宮站 ➔ 計算科學中心站", desc: "從 Exit (South) 出站即達園區入口。", mapQuery: "計算科学センター駅" },
           { time: "10:00", title: "神戶動物王國（延長停留：10:00–15:30）", desc: "全室內溫室為主！一入園立刻搶「企鵝餵食」整理券，午餐在園區「花間廚房」或「羊駝咖啡廳」享用。已取消下午茶，可從容玩到 15:30，輕鬆看下午場鳥飛行秀或貓頭鷹合照！", mapQuery: "神戸どうぶつ王国" },
-          { time: "15:50", title: "🚗 選購兒童汽座：神戶阪急（首選）或 大丸神戶店", desc: "離三宮住宿超近！\n• <b>首選：神戶阪急（神戸阪急）</b>— 距住宿步行僅 3–5 分鐘（Mint 神戶對面），選購汽座並辦退稅後，在門口叫計程車 <b>約 2 分鐘</b>就能把大箱子載回住宿放好！\n• <b>備選：大丸神戶店（大丸神戸店）</b>— 品牌齊全，搭計程車回住宿約 5 分鐘。", mapQuery: "神戸阪急" },
+          { time: "15:50", title: "🚗 選購兒童汽座＆👓 999.9 鏡框：神戶阪急（首選）或 大丸神戶店", desc: "離三宮住宿超近！\n• <b>首選：神戶阪急（神戸阪急）</b>— 距住宿步行僅 3–5 分鐘（Mint 神戶對面），<b>本館 7F 為神戶唯一「999.9（フォーナインズ）」直營專賣店</b>，選購汽座＋鏡框並一起辦退稅後，在門口叫計程車 <b>約 2 分鐘</b>就能把戰利品載回住宿放好！\n• <b>備選：大丸神戶店（大丸神戸店）</b>— 8F 眼鏡專區亦有多品牌，搭計程車回住宿約 5 分鐘。", mapQuery: "神戸阪急" },
           { time: "17:10", title: "點心：HAHAHA CREPE 可麗餅", desc: "位於元町／托爾路（Tor Road）附近，現點現做的軟嫩 Q 彈餅皮，很適合買完汽座後全家休息吃個小點心！", mapQuery: "HAHAHA CREPE 神戸" },
           { time: "18:00", title: "晚餐：Grill Ippei グリル一平 三宮店", desc: "必點「招牌薄皮蛋包飯（大盛）」＋「炸菲力牛排」，2 歲寶寶超愛吃。", mapQuery: "グリル一平 三宮店" }
         ],
@@ -478,17 +480,18 @@
         dateLabel: "Day 5｜12/31 (四)",
         title: "客美多早餐・童裝輕便逛 ➔ 協奏曲號遊輪 ➔ 下船逛北館大牌與藥妝超市",
         themeColor: "warm",
-        summary: "【上半場】10:00 客美多咖啡早餐 ➔ Harbor CENTER＆南館童裝＆MOSAIC玩具 ➔ 14:45 協奏曲號遊輪 ➔ 【下半場】16:15 下船逛北館大牌＆電器書店＆藥妝超市",
+        summary: "【上半場】10:00 客美多咖啡早餐 ➔ Harbor CENTER＆南館童裝（3F JINS）＆MOSAIC玩具 ➔ 14:45 協奏曲號遊輪 ➔ 【下半場】16:15 下船逛北館大牌（2F 金子眼鏡）＆電器書店＆藥妝超市",
         alerts: [
-          "⚠️ 14:00 準時到 MOSAIC 1F Ticket Office 換正式船票"
+          "⚠️ 14:00 準時到 MOSAIC 1F Ticket Office 換正式船票",
+          "👓 買空框提醒：南館 3F 有「JINS」、北館 2F 有「金子眼鏡店（KANEKO OPTICAL）」，結帳出示護照可退稅（單買空框日文請點右上角「日文大字卡」）！"
         ],
         timeline: [
           { time: "09:47", title: "JR三宮站 ➔ 神戶站", desc: "09:51 抵達 JR 神戶站，步行第一個遇到的商場就是 Harbor CENTER。", mapQuery: "ハーバーセンター 神戸" },
           { time: "10:00", title: "【上半場】早餐：コメダ珈琲店（客美多咖啡・Harbor CENTER 1F）", desc: "點飲料送厚片吐司＋水煮蛋，暖胃吃飽超舒適（1F 旁有 24H 全家可補水）。", mapQuery: "コメダ珈琲店 神戸ハーバーランド店" },
-          { time: "10:45", title: "【上半場】Harbor CENTER ➔ 南館 4F 童裝 ➔ MOSAIC 2F 玩具", desc: "趁搭船前逛童裝與小物：Harbor CENTER（西松屋、Birthday、思夢樂、Chambre）➔ umie 南館 4F（Dream Capsule、petit main、après les cours、Genki-Kids 量腳試鞋、BeBe）➔ MOSAIC 2F（KIDDY LAND、森林家族、橡子共和國）。", mapQuery: "神戸ハーバーランドumie" },
+          { time: "10:45", title: "【上半場】Harbor CENTER ➔ 南館 4F 童裝＆3F JINS ➔ MOSAIC 2F 玩具", desc: "趁搭船前逛童裝與小物：Harbor CENTER（西松屋、Birthday、思夢樂、Chambre）➔ umie 南館 4F（Dream Capsule、petit main、après les cours、Genki-Kids 量腳試鞋、BeBe）➔ 順下 <b>南館 3F「JINS」看鏡框</b> ➔ MOSAIC 2F（KIDDY LAND、森林家族、橡子共和國）。", mapQuery: "神戸ハーバーランドumie" },
           { time: "14:00", title: "馬賽克廣場 1F Ticket Office 換取正式船票", desc: "神戶市中央區東川崎町 1-6-1（MOSAIC 旁碼頭）。", mapQuery: "神戸コンチェルト 乗り場" },
           { time: "14:45", title: "協奏曲號（THE KOBE CONCERTO）跨年午茶遊船", desc: "14:45–16:15 航行，遠眺明石海峽大橋與淡路島，輕鬆欣賞海景。", mapQuery: "神戸コンチェルト" },
-          { time: "16:20", title: "【下半場】umie 北館大品牌・電器書店・B1F 藥妝超市補貨", desc: "下船後悠閒逛北館：5F 大垣書店 [2] / 6F Sofmap×KOJIMA [2] ➔ 3F UNIQLO [2]、2F 3COINS+plus [4]/LEAF [6]、1F MUJI [5]/ZARA [7] ➔ 南館 B1F Seria [18]、Cocokara fine [21] ➔ 北館 B1F AEON STYLE [1]。", mapQuery: "神戸ハーバーランドumie ノースモール" },
+          { time: "16:20", title: "【下半場】umie 北館大品牌・金子眼鏡・電器書店・B1F 藥妝超市補貨", desc: "下船後悠閒逛北館：5F 大垣書店 [2] / 6F Sofmap×KOJIMA [2] ➔ 3F UNIQLO [2]、2F 3COINS+plus [4]/LEAF [6]/<b>金子眼鏡店（KANEKO OPTICAL）</b>、1F MUJI [5]/ZARA [7] ➔ 南館 B1F Seria [18]、Cocokara fine [21] ➔ 北館 B1F AEON STYLE [1]。", mapQuery: "神戸ハーバーランドumie ノースモール" },
           { time: "18:15", title: "北館 1F「FamilyMart [11]」出口叫車或搭 JR 回三宮住宿", desc: "戰利品多可直接於瓦斯燈通開 GO App 叫車，10 分鐘回三宮住宿卸貨休息！", mapQuery: "ファミリーマート 神戸ハーバーランドumie店" },
           { time: "19:30", title: "生田神社跨年屋台巡禮（黃金空窗期！）", desc: "19:30–21:00 悠閒逛屋台；21:00 回飯店吹暖氣看紅白！", mapQuery: "生田神社" }
         ],
@@ -498,10 +501,10 @@
             actionBtn: `<button onclick="openImageModal('789.JPG', '神戶 Harborland & umie 購物順逛路線指南（12/31 Day 5）')" class="px-3 py-1 rounded-xl bg-warm text-white text-xs font-bold active:scale-95">🗺️ 看順逛路線圖</button>`,
             items: [
               "☀️ 上半場① Harbor CENTER（10:00 客美多早餐＋母嬰童裝）：1F コメダ珈琲店、西松屋、ファミリーマート｜2F バースデイ (Birthday)、しまむら (思夢樂)、シャンブル (Chambre)｜3F ニトリ (NITORI)｜B1F 業務スーパー、サイゼリヤ (薩莉亞)。",
-              "☀️ 上半場② umie 南館 4F（童裝童鞋＋扭蛋）：Dream Capsule [16]、petit main [22]、après les cours [23]、Genki-Kids [24]、BeBe [25]（順下 3F VILLAGE VANGUARD [11]）。",
+              "☀️ 上半場② umie 南館 4F（童裝童鞋＋扭蛋）：Dream Capsule [16]、petit main [22]、après les cours [23]、Genki-Kids [24]、BeBe [25]（順下 3F JINS 眼鏡、VILLAGE VANGUARD [11]）。",
               "☀️ 上半場③ MOSAIC 馬賽克廣場 2F（邊逛邊等換票）：KIDDY LAND [5]、Sylvanian Families 森林家族 [15]、Donguri Republic 橡子共和國 [22]（＋Frantz 布丁、1F 麵包超人）。",
               "🌆 下半場④ umie 北館 5F–6F（書店＋電器）：5F 大垣書店 [2]｜6F Sofmap × KOJIMA [2]（可順便逛 4F 玩具區 [12]）。",
-              "🌆 下半場⑤ umie 北館 3F–1F & B1F（大牌＋百圓藥妝超市）：3F UNIQLO [2]｜2F 3COINS+plus [4]、LEAF [6]｜1F MUJI [5]、ZARA [7]｜B1F Seria [18]、Cocokara fine [21]、AEON STYLE [1]。",
+              "🌆 下半場⑤ umie 北館 3F–1F & B1F（大牌＋金子眼鏡＋百圓藥妝超市）：3F UNIQLO [2]｜2F 3COINS+plus [4]、LEAF [6]、金子眼鏡店 (KANEKO OPTICAL)｜1F MUJI [5]、ZARA [7]｜B1F Seria [18]、Cocokara fine [21]、AEON STYLE [1]。",
               "🚕 終點：umie 北館 1F FamilyMart [11] 瓦斯燈通出口，提太多戰利品可開 GO App 叫車直達三宮住宿！"
             ]
           }
@@ -845,6 +848,88 @@
                   onclick="openImageModal('222.JPG', '須磨海洋世界 三大館與 3F 連通道指南')"
                   class="w-full h-auto rounded-xl border border-[#E5DFD5] shadow-2xs cursor-pointer active:scale-99 transition" />
                 <div class="text-[11px] text-muted mt-1.5">👆 點擊圖片可放大檢視（需與本 HTML 檔放同一資料夾）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShowsTab() {
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">🕒</span>
+            <h2 class="text-base sm:text-lg font-bold text-ink font-maru">表演＆餵食體驗時刻表</h2>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-dinoLight text-dino text-xs font-bold">Day 3 & Day 4</span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="handbook-card p-4 border-l-4 border-l-dino">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-dino text-white text-[11px] font-bold">Day 3｜12/29 (二)</span>
+                <h3 class="text-base font-bold text-ink font-maru mt-1">🦩 神戶動物王國（10:00–17:00）</h3>
+              </div>
+              <button onclick="openImageModal('111.JPG', '神戶動物王國 園區分區與體驗指南（10:00–17:00）')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-dinoLight text-dino text-xs font-bold border border-dino/20 active:scale-95 transition">🗺️ 看園區圖</button>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐧 企鵝海岸：餵企鵝點心</div><div class="text-muted mt-0.5">提前 30 分領整理券・限 25 組・¥200</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-warmLight text-warm font-bold shrink-0">11:00 / 15:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🦅 風的體育場：鳥飛行秀</div><div class="text-muted mt-0.5">精彩必看，建議提前 15 分就座</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">11:30 / 15:00</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🦉 睡蓮池：貓頭鷹合照</div><div class="text-muted mt-0.5">每組 ¥300</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-kobeLight text-kobe font-bold shrink-0">12:15 / 14:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐕 風的體育場：狗狗秀</div><div class="text-muted mt-0.5">室內場地全天候無雨</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">13:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐈🐇 互動北區：貓狗／兔兔互動</div><div class="text-muted mt-0.5">貓狗免費／兔 ¥100（提前 20 分領券）</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-sand text-ink font-bold shrink-0">場次制</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🌿 熱帶雨林／羊之丘：餵水豚・陸龜・羊駝</div><div class="text-muted mt-0.5">各體驗約 ¥100</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-sand text-ink font-bold shrink-0">隨時體驗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="handbook-card p-4 border-l-4 border-l-kobe">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <span class="px-2 py-0.5 rounded-md bg-kobe text-white text-[11px] font-bold">Day 4｜12/30 (三)</span>
+                <h3 class="text-base font-bold text-ink font-maru mt-1">🐬 須磨海洋世界（10:00–18:00）</h3>
+              </div>
+              <button onclick="openImageModal('222.JPG', '須磨海洋世界 三大館與 3F 連通道指南')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-kobeLight text-kobe text-xs font-bold border border-kobe/20 active:scale-95 transition">🗺️ 看三館圖</button>
+            </div>
+            <div class="bg-paper border border-[#EFECE6] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐋 虎鯨秀（Orca Stadium）</div><div class="text-muted mt-0.5">★ 11:15 首選必看！建議提前 20–30 分入場</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold shrink-0">11:15 / 12:45<br/>14:45 / 17:00</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐬 海豚秀（Dolphin Stadium）</div><div class="text-muted mt-0.5">★ 10:30 開園首場！</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-kobeLight text-kobe font-bold shrink-0">10:30 / 12:00<br/>13:30 / 15:45 / 17:30</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐧 企鵝戶外散步（Aqua Live）</div><div class="text-muted mt-0.5">由海豚館 3F 連通道前往最省力</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">13:45</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🐠 大洋槽餵食（Aqua Live）</div><div class="text-muted mt-0.5">巨大水槽近距離觀賞</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-dinoLight text-dino font-bold shrink-0">15:00</span>
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-[#E5DFD5]">
+                <div><div class="font-bold text-ink">🦭 海獅／海豹餵食</div><div class="text-muted mt-0.5">海獅 12:30 / 15:30｜海豹 12:45 / 15:45</div></div>
+                <span class="px-2.5 py-1 rounded-lg bg-sand text-ink font-bold shrink-0">雙場次</span>
               </div>
             </div>
           </div>
